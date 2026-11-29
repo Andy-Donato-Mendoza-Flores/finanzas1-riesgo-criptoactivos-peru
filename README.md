@@ -28,7 +28,7 @@ Docente: Dr. Ciro Iván Machacuay Meza
 
 | Fuente | Series | URL rastreada |
 |---|---|---|
-| BCRPData, páginas HTML de resultados | PD38026MD (Índice General Bursátil BVL), PD04696MD (monto negociado en acciones) | `https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/{codigo}/html/{inicio}/{fin}/` · una página por año · selectores `td.periodo` y `td.dato` · pausa de 1.5 s · User-Agent con correo institucional |
+| BCRPData, páginas HTML de resultados | PD38026MD (índice S&P/BVL Perú General (antes IGBVL)), PD04696MD (monto negociado en acciones) | `https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/{codigo}/html/{inicio}/{fin}/` · una página por año · selectores `td.periodo` y `td.dato` · pausa de 1.5 s · User-Agent con correo institucional |
 
 Llave común de unión: **fecha (día)**.
 
@@ -80,7 +80,7 @@ Python 3.13.18
 
 SHA-256 de `datos_procesados/datos_procesados_2024200509B.csv`:
 
-`c1e2504a87ccb14cd803032c12a488c9c29aaf63c8f129f8209a07f716b0460a`
+`1292c6c170846f5991fb7ab0d76beef7692f38d3aa728f441d1d7646e76d8114`
 
 ```python
 import hashlib; print(hashlib.sha256(open("datos_procesados/datos_procesados_2024200509B.csv", "rb").read()).hexdigest())
@@ -98,3 +98,13 @@ import hashlib; print(hashlib.sha256(open("datos_procesados/datos_procesados_202
 ## Uso de inteligencia artificial
 
 Se usó IA generativa (Claude, de Anthropic) como apoyo para escribir y depurar el código. Las decisiones de diseño, la ejecución, la verificación de los datos y la interpretación son del autor.
+
+## Tipo de cambio por las dos vías (validación cruzada)
+
+El tipo de cambio interbancario venta (PD04638PD) se obtiene por la API (`01_extraccion_api.py`,
+columna `tc_venta`) y por scraping de las páginas HTML de BCRPData (`02_scraping_web.py`, columna
+`tc_venta_html`). En los 2 200 días con dato en ambas vías, los valores coinciden dentro del redondeo
+a 3 decimales que usa la página web (diferencia máxima: 0.0005). El análisis usa `tc_venta`.
+
+Para rastrear solo una serie de la vía 2: `python codigo/02_scraping_web.py PD04638PD`
+(sin argumentos rastrea las tres series: PD38026MD, PD04696MD y PD04638PD).
