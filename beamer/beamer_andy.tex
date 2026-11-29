@@ -1,0 +1,237 @@
+% =====================================================================
+% Beamer · Finanzas I (055D) · UNCP · Unidad II · Tema 72
+% Autor: Andy Donato Mendoza Flores (2024200509B)
+% Tema: economia.sty (diseño del NNU Beamer Theme con los colores del logo de la
+% Facultad de Economía de la UNCP). Formato 4:3, 10 diapositivas.
+% Las figuras se copian de salidas/ (las genera codigo/04_analisis.py).
+% =====================================================================
+\documentclass[11pt,aspectratio=43]{beamer}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{qrcode}
+\usepackage{tikz}
+
+\title[Riesgo de los criptoactivos frente a la bolsa peruana]
+  {Riesgo de los criptoactivos frente a los activos financieros peruanos}
+\subtitle{Bitcoin y ether frente al índice S\&P/BVL Perú General, 2018-2026}
+\author[Andy Donato Mendoza Flores]{Andy Donato Mendoza Flores\\[1pt]
+  {\footnotesize Código 2024200509B}}
+\institute[Finanzas I · Facultad de Economía · UNCP]{Facultad de Economía\\
+  Universidad Nacional del Centro del Perú\\[2pt]
+  {\footnotesize Finanzas I (055D) · Docente: Dr. Ciro Iván Machacuay Meza}}
+\date{Unidad II · Tema 72 · 2026-II}
+
+\usepackage{economia}
+
+% Nota de figura o tabla (APA)
+\newcommand{\fuente}[1]{\par\vspace{1pt}{\tiny\textit{Nota.} #1\par}}
+% Franja celeste: cómo leer la figura o la tabla
+\newcommand{\lectura}[1]{\par\vspace{2pt}%
+  \begin{beamercolorbox}[rounded=true,shadow=false,wd=\linewidth,sep=3pt]{block body example}%
+    \scriptsize\raggedright\textcolor{celesteosc}{\textbf{Cómo leerla:}} #1%
+  \end{beamercolorbox}}
+% Franja roja clara: respuesta a la pregunta
+\newcommand{\respuesta}[1]{\par\vspace{2pt}%
+  \begin{beamercolorbox}[rounded=true,shadow=false,wd=\linewidth,sep=3pt]{block body}%
+    \scriptsize\raggedright\textcolor{rojofac}{\textbf{Respuesta:}} #1%
+  \end{beamercolorbox}}
+
+\begin{document}
+
+% ===================== 1. Portada =====================
+\begin{frame}[plain]
+  \vspace{2pt}
+  \begin{center}
+    \includegraphics[height=1.7cm]{logo_economia.png}
+  \end{center}
+  \vspace{-10pt}
+  \titlepage
+\end{frame}
+
+% ===================== 2. Problema y objetivo =====================
+\section{Introducción}
+\begin{frame}{Problema y objetivo}
+  \footnotesize
+  \begin{block}{Problema}
+    BTC y ETH suben y caen con fuerza. Los estudios los comparan con bolsas grandes
+    (EE.\,UU., G7), pero casi nunca con \textbf{la bolsa peruana}: no se sabe cuánto más
+    riesgo tienen frente a ella ni cuánto de ese riesgo comparten.
+  \end{block}
+  \begin{block}{Objetivo}
+    Comparar el perfil riesgo-retorno de BTC y ETH con el del índice S\&P/BVL Perú General,
+    en soles, del 1-1-2018 al 31-10-2026.
+  \end{block}
+  \begin{alertblock}{Cuatro preguntas guían los resultados}
+    \footnotesize
+    \begin{enumerate}\setlength\itemsep{0pt}
+      \item ¿Cuánto más riesgosos son BTC y ETH que la bolsa peruana?
+      \item ¿Esa diferencia se mantiene en el tiempo?
+      \item ¿Cuánto de su riesgo es sistemático (CAPM)?
+      \item ¿Conviene sumarlos en poca proporción a una cartera peruana?
+    \end{enumerate}
+  \end{alertblock}
+\end{frame}
+
+% ===================== 3. Datos: dos vías =====================
+\section{Datos y método}
+\begin{frame}{Datos: dos vías automatizadas}
+  \scriptsize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+    \toprule
+    Vía & Fuente & Variables \\
+    \midrule
+    1 · API & Yahoo Finance (\texttt{yfinance}) & Precio y volumen de BTC-USD y ETH-USD \\
+    1 · API & CoinGecko (\texttt{market\_chart/range}) & Precio y capitalización (validación 2026) \\
+    1 · API & BCRPData (JSON) & Tipo de cambio PD04638PD, tasa de referencia PD12301MD \\
+    2 · \textit{Scraping} & BCRPData (páginas HTML) & Índice S\&P/BVL PD38026MD, monto negociado PD04696MD, tipo de cambio \\
+    \bottomrule
+  \end{tabular}
+  \vspace{6pt}
+  \begin{itemize}\setlength\itemsep{2pt}
+    \item Base procesada: \textbf{3\,226 días} y 19 variables; \textbf{2\,204 retornos} en
+          los días hábiles de la BVL.
+    \item Rastreo ético: correo institucional en el \textit{User-Agent} y pausa de 1.5 s.
+    \item Control de calidad: el tipo de cambio por API y por \textit{scraping} coincide en
+          el \textbf{100\,\%} de los 2\,200 días; Yahoo y CoinGecko difieren en
+          0.06\,\% (BTC) y 0.08\,\% (ETH) en promedio.
+  \end{itemize}
+\end{frame}
+
+% ===================== 4. Metodología =====================
+\begin{frame}{Metodología: una herramienta para cada pregunta}
+  \footnotesize
+  Retorno diario en soles: \;
+  $r_{t}=\ln\!\left(P_{t}/P_{t-1}\right)$, \; con $P^{\text{S/}}=P^{\text{US\$}}\times TC$
+  \vspace{4pt}
+
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+    \toprule
+    Pregunta & Herramienta & Se muestra en \\
+    \midrule
+    1. ¿Cuánto más riesgo? & Volatilidad, Sharpe, VaR histórico, máxima caída y Jarque-Bera & Tabla (diap.\ 5) \\
+    2. ¿Se mantiene? & Volatilidad móvil de 63 días & Gráfico (diap.\ 6) \\
+    3. ¿Cuánto es sistemático? & CAPM con errores de Newey-West & Gráfico (diap.\ 7) \\
+    4. ¿Conviene sumarlos? & Portafolios del índice con 0 a 20\,\% de cripto & Gráfico (diap.\ 8) \\
+    \bottomrule
+  \end{tabular}
+  \vspace{5pt}
+
+  \textbf{CAPM:}\quad
+  $r_{i,t}-r_{f,t}=\alpha_i+\beta_i\,(r_{m,t}-r_{f,t})+\varepsilon_{i,t}$\\[2pt]
+  $r_m$: índice S\&P/BVL Perú General;\; $r_f$: tasa de referencia del BCRP.
+\end{frame}
+
+% ===================== 5. Resultado 1: riesgo total =====================
+\section{Resultados}
+\begin{frame}{1. ¿Cuánto más riesgosos que la bolsa?}
+  \centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Activo (en S/) & \multicolumn{1}{c}{Retorno} & \multicolumn{1}{c}{Volatilidad} &
+      \multicolumn{1}{c}{Sharpe} & \multicolumn{1}{c}{VaR 99\,\%} & \multicolumn{1}{c}{Máx. caída} \\
+    & \multicolumn{1}{c}{anual \%} & \multicolumn{1}{c}{anual \%} & & \multicolumn{1}{c}{diario \%} & \multicolumn{1}{c}{\%} \\
+    \midrule
+    Bitcoin (BTC)  & 19.23 & \alert{63.47} & 0.244 & 11.80 & \alert{$-80.58$} \\
+    Ether (ETH)    & 10.38 & \alert{83.70} & 0.080 & 15.12 & \alert{$-93.24$} \\
+    Índice S\&P/BVL & 11.31 & 18.71 & \textbf{0.406} & 3.58 & $-37.08$ \\
+    \bottomrule
+  \end{tabular}
+  \fuente{Elaboración propia con datos de Yahoo Finance y BCRPData (2018-2026). La prueba de Jarque-Bera rechaza la normalidad de los tres activos.}
+  \vspace{4pt}
+  \lectura{\textbf{volatilidad}: cuánto se mueve el precio en un año; \textbf{Sharpe}: retorno
+    extra por cada unidad de riesgo; \textbf{VaR 99\,\%}: pérdida diaria que solo se supera
+    1 de cada 100 días; \textbf{máxima caída}: la peor pérdida desde un pico.}
+  \respuesta{BTC y ETH son 3 a 4 veces más volátiles que la bolsa peruana. BTC rindió más,
+    pero por cada unidad de riesgo la bolsa rindió más (Sharpe 0.406 frente a 0.244).}
+\end{frame}
+
+% ===================== 6. Resultado 2: volatilidad en el tiempo =====================
+\begin{frame}{2. ¿La diferencia se mantiene en el tiempo?}
+  \centering
+  \includegraphics[width=\textwidth,height=0.48\textheight,keepaspectratio]{figuras/figura2_volatilidad_movil.pdf}
+  \fuente{Elaboración propia. A: la OMS declara la pandemia (11-3-2020); B: quiebra de FTX
+  (11-11-2022); C: la SEC aprueba los ETF de bitcoin al contado (10-1-2024).}
+  \lectura{cada línea es la volatilidad de los últimos 63 días hábiles (unos 3 meses).}
+  \respuesta{la bolsa peruana estuvo \textbf{siempre por debajo}, incluso en su pico de la
+    pandemia (cerca de 40\,\%). Desde 2023 las criptos bajaron, pero la distancia se mantuvo.}
+\end{frame}
+
+% ===================== 7. Resultado 3: CAPM =====================
+\begin{frame}{3. ¿Cuánto de su riesgo es sistemático?}
+  \centering
+  \includegraphics[width=\textwidth,height=0.46\textheight,keepaspectratio]{figuras/figura9_recta_capm.pdf}
+  \fuente{Elaboración propia. CAPM frente al índice S\&P/BVL Perú General, 2\,204 días.
+  EE de Newey-West de la beta: 0.177 (BTC) y 0.218 (ETH).}
+  \lectura{cada punto es un día. \textbf{Beta}: cuánto se mueve la cripto si la bolsa sube
+    1\,\%. \textbf{R\textsuperscript{2}}: qué parte de su movimiento explica la bolsa.}
+  \respuesta{betas significativas (0.682 y 0.973), pero la bolsa explica \textbf{menos del
+    5\,\%} de su variación (nube muy ancha): su riesgo es sobre todo no sistemático (propio).}
+\end{frame}
+
+% ===================== 8. Resultado 4: diversificación =====================
+\begin{frame}{4. ¿Conviene sumarlos a una cartera?}
+  \centering
+  \includegraphics[width=\textwidth,height=0.49\textheight,keepaspectratio]{figuras/figura8_diversificacion.pdf}
+  \fuente{Elaboración propia. Índice S\&P/BVL con 0 a 20\,\% en BTC o ETH, rebalanceo diario.}
+  \lectura{eje horizontal: riesgo; eje vertical: retorno. Subir sin moverse a la derecha es
+    ganar más sin arriesgar más.}
+  \respuesta{con \textbf{5\,\% de BTC}, el Sharpe sube de 0.406 a \textbf{0.478} sin más
+    volatilidad (18.71\,\% a 18.65\,\%). ETH aporta poco: se mueve con BTC (correlación 0.818).}
+\end{frame}
+
+% ===================== 9. Conclusiones =====================
+\section{Cierre}
+\begin{frame}{Conclusiones: respuesta a las cuatro preguntas}
+  \footnotesize
+  \begin{enumerate}\setlength\itemsep{3pt}
+    \item \textbf{Riesgo:} BTC y ETH son 3 a 4 veces más volátiles que la bolsa peruana, con
+          caídas de más del 80\,\%, y sus retornos no son normales.
+    \item \textbf{En el tiempo:} la bolsa estuvo siempre por debajo, incluso en la pandemia.
+    \item \textbf{Riesgo sistemático:} casi todo su riesgo es propio; comparten menos del 5\,\%
+          con la bolsa limeña.
+    \item \textbf{Cartera:} por eso, en pesos pequeños (2-5\,\% de BTC) mejoraron la
+          relación riesgo-retorno.
+  \end{enumerate}
+  \vspace{2pt}
+  Además, la base es confiable: dos vías independientes dieron los mismos datos.
+  \begin{alertblock}{Limitaciones}
+    Resultados históricos (dentro de la muestra), un solo mercado local y dos
+    criptoactivos. No es una recomendación de inversión.
+  \end{alertblock}
+\end{frame}
+
+% ===================== 10. Repositorio =====================
+\begin{frame}{Datos y código reproducibles}
+  \begin{columns}[c]
+    \begin{column}{0.4\textwidth}
+      \centering
+      \qrcode[height=3.6cm]{https://github.com/Andy-Donato-Mendoza-Flores/finanzas1-riesgo-criptoactivos-peru}\\[3pt]
+      {\scriptsize Repositorio en GitHub}
+    \end{column}
+    \begin{column}{0.6\textwidth}
+      \footnotesize
+      \textbf{Orden de ejecución}\\
+      \texttt{01\_extraccion\_api} $\rightarrow$ \texttt{02\_scraping\_web} $\rightarrow$
+      \texttt{03\_limpieza\_datos} $\rightarrow$ \texttt{04\_analisis}
+      \vspace{5pt}
+
+      \textbf{Periodo congelado}\\
+      \texttt{FECHA\_INICIO} = 2018-01-01\\
+      \texttt{FECHA\_CORTE} = 2026-10-31
+      \vspace{5pt}
+
+      \textbf{SHA-256 de la base procesada}\\
+      {\tiny\texttt{1292c6c170846f5991fb7ab0d76beef7}\\
+      \texttt{692f38d3aa728f441d1d7646e76d8114}}
+    \end{column}
+  \end{columns}
+  \vspace{8pt}
+  {\centering\tiny\url{https://github.com/Andy-Donato-Mendoza-Flores/finanzas1-riesgo-criptoactivos-peru}\par}
+\end{frame}
+
+\end{document}

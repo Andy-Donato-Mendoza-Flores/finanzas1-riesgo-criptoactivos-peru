@@ -1,0 +1,100 @@
+% =====================================================================
+% economia.sty · Tema Beamer basado en el NNU Beamer Theme
+% (barra superior con puntos de navegación, viñetas circulares y pie de dos franjas),
+% con los colores del logo de la Facultad de Economía de la UNCP.
+% Cambios respecto al original: colores, sin diapositivas automáticas de índice
+% al iniciar cada sección (el Beamer tiene un máximo de 10 diapositivas) y textos en español.
+% =====================================================================
+\mode<presentation>
+
+\useoutertheme[footline=authorinstitutetitle,subsection=false]{smoothbars}
+\useinnertheme{circles}
+
+% ---------- Colores del logo de la Facultad de Economía ----------
+\definecolor{rojofac}{RGB}{228,0,1}        % fondo del triángulo
+\definecolor{rojooscuro}{RGB}{150,0,0}     % sombra del triángulo
+\definecolor{doradofac}{RGB}{255,213,37}   % letras «FACULTAD DE ECONOMÍA - UNCP»
+\definecolor{celestefac}{RGB}{2,176,243}   % globo terráqueo
+\definecolor{celesteosc}{RGB}{0,105,160}   % celeste oscurecido para texto legible
+\definecolor{celestefondo}{RGB}{229,246,254}
+\definecolor{grisfac}{RGB}{55,52,53}       % borde del triángulo
+\definecolor{fondorojo}{RGB}{253,236,236}
+
+% ---------- Pie de página: autor | institución ; título | número ----------
+\setbeamertemplate{footline}
+  {%
+    \begin{beamercolorbox}[colsep=0.8pt]{upper separation line foot}
+    \end{beamercolorbox}
+    \begin{beamercolorbox}[ht=2.5ex,dp=1.125ex,%
+      leftskip=.3cm,rightskip=.3cm plus1fil]{author in head/foot}%
+      \leavevmode{\usebeamerfont{author in head/foot}\insertshortauthor}%
+      \hfill%
+      {\usebeamerfont{institute in head/foot}\usebeamercolor[fg]{institute in head/foot}\insertshortinstitute}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[ht=2.5ex,dp=1.125ex,%
+      leftskip=.3cm,rightskip=.3cm plus1fil]{title in head/foot}%
+      {\usebeamerfont{title in head/foot}\insertshorttitle}%
+      \hfill%
+      {\usebeamerfont{frame number}\usebeamercolor[fg]{frame number}\insertframenumber~/~\inserttotalframenumber}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[colsep=0.8pt]{lower separation line foot}
+    \end{beamercolorbox}
+  }
+
+% ---------- Paleta ----------
+\setbeamercolor{structure}{fg=rojofac}
+\setbeamercolor{normal text}{fg=grisfac!90!black}
+\setbeamercolor{palette primary}{fg=white,bg=rojofac}
+\setbeamercolor{palette secondary}{fg=white,bg=rojooscuro}
+\setbeamercolor{palette tertiary}{fg=white,bg=rojooscuro}
+\setbeamercolor{palette quaternary}{fg=white,bg=rojooscuro}
+\setbeamercolor{section in head/foot}{fg=white,bg=rojooscuro}
+\setbeamercolor{subsection in head/foot}{fg=white,bg=rojofac}
+\setbeamercolor{author in head/foot}{fg=white,bg=grisfac}
+\setbeamercolor{institute in head/foot}{fg=doradofac}
+\setbeamercolor{title in head/foot}{fg=white,bg=rojofac}
+\setbeamercolor{frame number}{fg=doradofac}
+\setbeamercolor{upper separation line foot}{bg=doradofac}
+\setbeamercolor{lower separation line foot}{bg=doradofac}
+\setbeamercolor{upper separation line head}{bg=doradofac}
+\setbeamercolor{lower separation line head}{bg=doradofac}
+\setbeamercolor{separation line}{bg=doradofac}
+\setbeamercolor{frametitle}{bg=rojofac,fg=white}
+\setbeamercolor{framesubtitle}{fg=doradofac}
+\setbeamercolor{title}{bg=rojofac,fg=white}
+\setbeamercolor{subtitle}{fg=doradofac}
+\setbeamercolor{titlelike}{parent=palette primary}
+\setbeamercolor{item}{fg=rojofac}
+\setbeamercolor{item projected}{fg=white,bg=rojofac}
+\setbeamercolor{alerted text}{fg=rojofac}
+\setbeamercolor{block title}{bg=rojofac,fg=white}
+\setbeamercolor{block body}{bg=fondorojo,fg=black}
+\setbeamercolor{block title example}{bg=celesteosc,fg=white}
+\setbeamercolor{block body example}{bg=celestefondo,fg=black}
+\setbeamercolor{block title alerted}{bg=grisfac,fg=doradofac}
+\setbeamercolor{block body alerted}{bg=grisfac!8,fg=black}
+
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\footnotesize,series=\mdseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+
+% Barra del título: el título a la izquierda y el logo de la Facultad a la derecha,
+% centrado en la altura de la barra (sin tapar la franja superior ni la línea dorada)
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.5ex,dp=1.7ex,leftskip=0.3cm,rightskip=0.25cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle\hfill
+    \raisebox{-1.2ex}{\includegraphics[height=4.5ex]{logo_economia.png}}%
+  \end{beamercolorbox}}
+
+% Línea dorada bajo el título de cada diapositiva
+\makeatletter
+\addtobeamertemplate{frametitle}{}{\vspace{-0.5pt}\nointerlineskip
+  {\color{doradofac}\moveleft\beamer@leftmargin\vbox{\hrule width\paperwidth height 1.2pt}}%
+  \nointerlineskip\vspace{2pt}}
+\makeatother
+
+\mode
+<all>

@@ -1,0 +1,9 @@
+% Versión para imprimir el Beamer en 2 hojas A4 por ambas caras:
+% cara 1 con las diapositivas 1-4 (2 x 2) y caras 2, 3 y 4 con 2 diapositivas cada una (5-10).
+% Compilar después de beamer_andy.tex.
+\documentclass[a4paper]{article}
+\usepackage{pdfpages}
+\begin{document}
+\includepdf[pages={1-4},nup=2x2,landscape=true,frame=true,delta=5mm 5mm,scale=0.97]{beamer_andy.pdf}
+\includepdf[pages={5-10},nup=1x2,frame=true,delta=0mm 8mm,scale=0.97]{beamer_andy.pdf}
+\end{document}

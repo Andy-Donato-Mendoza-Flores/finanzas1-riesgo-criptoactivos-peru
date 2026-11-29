@@ -1,0 +1,6 @@
+fuente,via,series,variable_guia,observaciones,desde,hasta
+Yahoo Finance,API (yfinance),"BTC-USD, ETH-USD",precio_btc_usd,3226,2018-01-01,2026-10-31
+CoinGecko,API (market_chart/range),"bitcoin, ethereum",precio_btc_cg_usd,304,2025-12-31,2026-10-30
+BCRPData,API (JSON),"PD04638PD, PD12301MD",tc_venta,2200,2018-01-03,2026-10-30
+BCRPData,Scraping (HTML),"PD38026MD, PD04696MD",indice_bvl,2231,2018-01-01,2026-10-30
+BCRPData,Scraping (HTML),PD04638PD,tc_venta_html,2200,2018-01-03,2026-10-30

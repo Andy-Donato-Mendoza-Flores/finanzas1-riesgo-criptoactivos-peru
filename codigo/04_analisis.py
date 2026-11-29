@@ -1,7 +1,7 @@
 # Autor: Andy Donato Mendoza Flores
 # Código de matrícula: 2024200509B
 # Tema 72 del temario (Unidad II): Riesgo de los criptoactivos frente a los activos financieros peruanos
-# Fecha de extracción: 2026-11-22
+# Fecha de extracción: 2026-11-22 (índice y monto BVL) · 2026-11-26 (tipo de cambio por scraping)
 """
 04_analisis.py  ·  TABLAS Y FIGURAS DEL ARTÍCULO
 
@@ -16,8 +16,12 @@ Lee SOLO /datos_procesados/datos_procesados_2024200509B.csv y genera en /salidas
     tabla7_validacion_coingecko  Yahoo Finance vs CoinGecko y capitalización (2026)
     tabla8_liquidez_anual      monto negociado en la BVL vs volumen de BTC y ETH
     tabla9_igualdad_varianzas  prueba de Levene (Brown-Forsythe)
+    tabla10_validacion_tc      tipo de cambio por API vs por scraping
+    tabla11_fuentes_datos      fuentes, vías y observaciones de la base
+    tabla12_frontera_eficiente mínima varianza y máximo Sharpe (BVL, BTC, ETH)
   Figuras
-    figura1 a figura8 (PNG a 300 dpi y PDF vectorial)
+    figura1 a figura12 (PNG a 300 dpi y PDF vectorial)
+  Al final ejecuta 05_tablas_latex.py, que da formato LaTeX a las tablas.
 
 Muestra común: días hábiles de la BVL (dia_habil_bvl = 1) sin el dato anómalo
 de la fuente (anomalo_bvl = 0). Los retornos de los criptoactivos se miden entre
@@ -604,7 +608,162 @@ guardar_figura(fig, "figura8_diversificacion")
 
 
 # ---------------------------------------------------------------------------
-# Bloque 15. Resumen final
+# Bloque 15. Resultados complementarios
+#   Tabla 10: tipo de cambio por las dos vías (API vs scraping)
+#   Tabla 11: fuentes de datos y observaciones de la base procesada
+#   Tabla 12: frontera eficiente de Markowitz (BVL, BTC y ETH; sin ventas en corto)
+#   Figuras 9 a 12: recta del CAPM, frontera eficiente, matriz de correlaciones
+#                   y gráficos cuantil-cuantil frente a la normal
+# ---------------------------------------------------------------------------
+# Tabla 10. Validación cruzada del tipo de cambio (solo días con dato propio en ambas vías)
+par_tc = cal.loc[cal["imputado_bcrp"] == 0, ["tc_venta", "tc_venta_html"]].dropna()
+dif_tc = (par_tc["tc_venta"] - par_tc["tc_venta_html"]).abs()
+tabla10 = pd.DataFrame({"TC venta PD04638PD": {
+    "N_dias": len(par_tc), "desde": par_tc.index[0].strftime("%Y-%m-%d"),
+    "hasta": par_tc.index[-1].strftime("%Y-%m-%d"),
+    "dentro_redondeo_N": int((dif_tc <= 0.0005 + 1e-9).sum()),
+    "dentro_redondeo_%": (dif_tc <= 0.0005 + 1e-9).mean() * 100,
+    "dif_abs_media": dif_tc.mean(), "dif_abs_maxima": dif_tc.max(),
+    "corr_niveles": par_tc["tc_venta"].corr(par_tc["tc_venta_html"]),
+    "media_api": par_tc["tc_venta"].mean(), "media_scraping": par_tc["tc_venta_html"].mean()}}).T
+guardar_tabla(tabla10, "tabla10_validacion_tc", "Tabla 10. Tipo de cambio: API vs scraping")
+
+# Tabla 11. Fuentes de datos: vía, series y observaciones con dato en la base procesada
+def cobertura(columna: str, filtro=None):
+    s = cal[columna] if filtro is None else cal.loc[filtro, columna]
+    s = s.dropna()
+    return len(s), s.index[0].strftime("%Y-%m-%d"), s.index[-1].strftime("%Y-%m-%d")
+
+fuentes = [
+    ("Yahoo Finance", "API (yfinance)", "BTC-USD, ETH-USD", "precio_btc_usd", None),
+    ("CoinGecko", "API (market_chart/range)", "bitcoin, ethereum", "precio_btc_cg_usd", None),
+    ("BCRPData", "API (JSON)", "PD04638PD, PD12301MD", "tc_venta", cal["imputado_bcrp"] == 0),
+    ("BCRPData", "Scraping (HTML)", "PD38026MD, PD04696MD", "indice_bvl", None),
+    ("BCRPData", "Scraping (HTML)", "PD04638PD", "tc_venta_html", None),
+]
+filas = []
+for fuente, via, series, columna, filtro in fuentes:
+    n, desde, hasta = cobertura(columna, filtro)
+    filas.append({"fuente": fuente, "via": via, "series": series, "variable_guia": columna,
+                  "observaciones": n, "desde": desde, "hasta": hasta})
+tabla11 = pd.DataFrame(filas).set_index("fuente")
+guardar_tabla(tabla11, "tabla11_fuentes_datos", "Tabla 11. Fuentes de datos y observaciones")
+
+# Tabla 12 y Figura 10. Frontera eficiente con BVL, BTC y ETH (pasos de 1 %, rebalanceo diario).
+#   Se evalúan todas las combinaciones de pesos no negativos que suman 100 % (no hay
+#   aleatoriedad, por eso no se necesita semilla).
+TRES = ["Índice BVL", "BTC (S/)", "ETH (S/)"]
+pasos = np.arange(0, 101)
+pesos = np.array([(a, b, 100 - a - b) for a in pasos for b in pasos if a + b <= 100]) / 100
+rp_todas = np.log1p(simples[TRES].values @ pesos.T)          # días × portafolios
+ep_todas = rp_todas - rf.values[:, None]
+cartera = pd.DataFrame({
+    "w_BVL_%": pesos[:, 0] * 100, "w_BTC_%": pesos[:, 1] * 100, "w_ETH_%": pesos[:, 2] * 100,
+    "retorno_anual_%": rp_todas.mean(axis=0) * FACTOR_ANUAL * 100,
+    "volatilidad_anual_%": rp_todas.std(axis=0, ddof=1) * np.sqrt(FACTOR_ANUAL) * 100,
+    "sharpe_anual": ep_todas.mean(axis=0) / ep_todas.std(axis=0, ddof=1) * np.sqrt(FACTOR_ANUAL)})
+orden = cartera.sort_values("volatilidad_anual_%")
+frontera = orden[orden["retorno_anual_%"] >= orden["retorno_anual_%"].cummax() - 1e-12]
+i_minvar, i_sharpe = cartera["volatilidad_anual_%"].idxmin(), cartera["sharpe_anual"].idxmax()
+i_bvl = cartera.index[(cartera["w_BVL_%"] == 100)][0]
+tabla12 = cartera.loc[[i_bvl, i_minvar, i_sharpe]].copy()
+tabla12.index = ["100 % Índice BVL", "Mínima varianza", "Máximo ratio de Sharpe"]
+for etiqueta, i in zip(tabla12.index, [i_bvl, i_minvar, i_sharpe]):
+    tabla12.loc[etiqueta, "max_drawdown_%"] = max_drawdown(pd.Series(rp_todas[:, i], index=R.index))[0]
+guardar_tabla(tabla12, "tabla12_frontera_eficiente",
+              "Tabla 12. Portafolios de la frontera eficiente (BVL, BTC, ETH)")
+
+fig, ax = plt.subplots(figsize=(ANCHO, 4.0))
+ax.scatter(cartera["volatilidad_anual_%"], cartera["retorno_anual_%"], s=2, color="#cfcdc4",
+           lw=0, label="Combinaciones posibles (pasos de 1 %)", zorder=1)
+ax.plot(frontera["volatilidad_anual_%"], frontera["retorno_anual_%"], color=TINTA, lw=1.4,
+        label="Frontera eficiente", zorder=2)
+for activo in TRES:
+    ax.plot(R[activo].std() * np.sqrt(FACTOR_ANUAL) * 100, R[activo].mean() * FACTOR_ANUAL * 100,
+            "o", ms=7, color=COLORES[activo], mec="white", mew=1, zorder=4)
+    dx, dy, ha, va = (-9, 0, "right", "center") if activo == "Índice BVL" else (0, 8, "center", "bottom")
+    ax.annotate(f"100 % {activo}", (R[activo].std() * np.sqrt(FACTOR_ANUAL) * 100,
+                R[activo].mean() * FACTOR_ANUAL * 100), xytext=(dx, dy), textcoords="offset points",
+                ha=ha, va=va, fontsize=7, color=TINTA_2)
+for i, texto, dy in [(i_minvar, "Mínima varianza", -16), (i_sharpe, "Máximo Sharpe", 10)]:
+    f = cartera.loc[i]
+    ax.plot(f["volatilidad_anual_%"], f["retorno_anual_%"], "D", ms=6, color=TINTA,
+            mec="white", mew=1, zorder=5)
+    ax.annotate(f"{texto}\n(BVL {f['w_BVL_%']:.0f} %, BTC {f['w_BTC_%']:.0f} %, ETH {f['w_ETH_%']:.0f} %)",
+                (f["volatilidad_anual_%"], f["retorno_anual_%"]), xytext=(8, dy),
+                textcoords="offset points", ha="left", va="center", fontsize=7, color=TINTA_2)
+ax.grid(axis="x", color=GRILLA, lw=0.6)
+ax.set_xlabel("Volatilidad anualizada (%)")
+ax.margins(x=0.06, y=0.10)
+encabezado(ax, "Retorno anualizado (%), en soles, con rebalanceo diario", ncol=2)
+guardar_figura(fig, "figura10_frontera_eficiente")
+
+# Figura 9. Recta característica del CAPM: excesos diarios de cada criptoactivo vs Índice BVL
+fig, ejes = plt.subplots(1, 2, figsize=(ANCHO, 3.2), sharey=True)
+for ax, cripto in zip(ejes, ["BTC (S/)", "ETH (S/)"]):
+    x, y = EXCESO["Índice BVL"] * 100, EXCESO[cripto] * 100
+    res = tabla4.loc[cripto]
+    ax.scatter(x, y, s=4, color=COLORES[cripto], alpha=0.35, lw=0, zorder=2)
+    xs = np.linspace(x.min(), x.max(), 50)
+    ax.plot(xs, res["alfa_diario_%"] + res["beta"] * xs, color=TINTA, lw=1.3, zorder=3,
+            label="Recta estimada")
+    ax.plot(xs, xs, color=TINTA_3, lw=1, ls="--", zorder=3, label="β = 1")
+    ax.axhline(0, color=EJE, lw=0.6, zorder=1)
+    ax.axvline(0, color=EJE, lw=0.6, zorder=1)
+    ax.grid(axis="x", color=GRILLA, lw=0.6)
+    ax.set_title(cripto, pad=4, fontsize=8.5)
+    ax.text(0.03, 0.04, f"β = {res['beta']:.3f}   R² = {res['R2']:.3f}", transform=ax.transAxes,
+            fontsize=7.5, color=TINTA_2, ha="left", va="bottom")
+    ax.set_xlabel("Exceso de retorno del Índice BVL (%)")
+ejes[0].legend(loc="lower left", bbox_to_anchor=(-0.01, 1.10), ncol=2, borderaxespad=0)
+ejes[0].text(0, 1.30, "Exceso de retorno diario del criptoactivo (%)", transform=ejes[0].transAxes,
+             ha="left", va="bottom", fontsize=8, color=TINTA_2)
+fig.tight_layout(w_pad=1.5)
+guardar_figura(fig, "figura9_recta_capm")
+
+# Figura 11. Matriz de correlaciones de Pearson (escala divergente centrada en 0)
+from matplotlib.colors import LinearSegmentedColormap
+mapa = LinearSegmentedColormap.from_list("divergente", ["#2a78d6", "#f4f3ee", "#c4431a"])
+corr = R[ACTIVOS_PEN].corr()
+fig, ax = plt.subplots(figsize=(4.6, 3.8))
+im = ax.imshow(corr.values, cmap=mapa, vmin=-1, vmax=1)
+ax.set_xticks(range(4), ACTIVOS_PEN, rotation=20, ha="right")
+ax.set_yticks(range(4), ACTIVOS_PEN)
+ax.grid(False)
+for s in ax.spines.values():
+    s.set_visible(False)
+for i in range(4):
+    for j in range(4):
+        v = corr.values[i, j]
+        ax.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=8.5,
+                color="white" if abs(v) > 0.6 else TINTA)
+barra = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+barra.outline.set_visible(False)
+barra.ax.tick_params(labelsize=7)
+ax.set_title("Coeficiente de correlación de Pearson (retornos diarios en soles)", fontsize=8,
+             fontweight="normal", color=TINTA_2, pad=8)
+guardar_figura(fig, "figura11_matriz_correlaciones")
+
+# Figura 12. Gráficos cuantil-cuantil (Q-Q) de los retornos estandarizados frente a la normal
+fig, ejes = plt.subplots(2, 2, figsize=(ANCHO, 4.6))
+for ax, activo in zip(ejes.ravel(), ACTIVOS_PEN):
+    z = np.sort((R[activo] - R[activo].mean()) / R[activo].std())
+    teorico = stats.norm.ppf((np.arange(1, len(z) + 1) - 0.5) / len(z))
+    ax.scatter(teorico, z, s=4, color=COLORES[activo], lw=0, zorder=2)
+    lim = max(abs(teorico).max(), 4)
+    ax.plot([-lim, lim], [-lim, lim], color=TINTA_3, lw=1, ls="--", zorder=1)
+    ax.grid(axis="x", color=GRILLA, lw=0.6)
+    ax.set_title(f"{activo} · curtosis en exceso {stats.kurtosis(R[activo]):.2f}", pad=4, fontsize=8)
+for ax in ejes[1]:
+    ax.set_xlabel("Cuantiles de la normal estándar")
+for ax in ejes[:, 0]:
+    ax.set_ylabel("Cuantiles observados")
+fig.tight_layout(h_pad=1.2, w_pad=1.2)
+guardar_figura(fig, "figura12_qq_normal")
+
+
+# ---------------------------------------------------------------------------
+# Bloque 16. Resumen final
 # ---------------------------------------------------------------------------
 print("\n================ RESUMEN DEL ANÁLISIS ================")
 print("Eventos marcados en las figuras 1, 2, 3 y 5 (para la nota en el artículo):")
@@ -613,3 +772,10 @@ for letra, fecha, texto in EVENTOS:
 print(f"Muestra común: {len(R)} retornos diarios, {R.index[0]:%Y-%m-%d} a {R.index[-1]:%Y-%m-%d}")
 print(f"Archivos en /salidas: {sorted(p.name for p in DIR_SALIDAS.iterdir())}")
 escribir_log("Fin del análisis")
+
+# ---------------------------------------------------------------------------
+# Bloque 17. Tablas en formato LaTeX para el artículo (articulo/tablas)
+# ---------------------------------------------------------------------------
+import subprocess
+import sys
+subprocess.run([sys.executable, str(RAIZ / "codigo" / "05_tablas_latex.py")], check=True)
