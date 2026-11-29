@@ -1,0 +1,72 @@
+% ---------- 5) Introducción ----------
+\section{Introducción}
+
+En poco más de una década, los criptoactivos pasaron de ser una curiosidad tecnológica a
+formar parte de las decisiones de inversión de personas e instituciones. Bitcoin, creado
+como un sistema de pagos entre pares sin intermediarios, y ether, el activo de la red
+Ethereum, concentran la mayor parte de la capitalización del mercado. En el periodo de
+este estudio, bitcoin representó en promedio el 84.6\,\% de la capitalización conjunta de
+ambos activos (Tabla~\ref{tab:validacion}). La literatura reciente, sin embargo, no se pone
+de acuerdo sobre qué clase de activo son. Una corriente los trata como activos
+especulativos, con alta volatilidad y saltos de precio ligados al sentimiento de los
+inversionistas; otra destaca episodios en los que se comportan como refugio frente a otros
+mercados \parencite{Kang2025}. La evidencia de que su precio combina componentes
+fundamentales y especulativos \parencite{Kukacka2023}, y de que bitcoin ha mostrado
+episodios similares a burbujas históricas \parencite{NanezAlonso2024}, refuerza la
+necesidad de medir con cuidado su riesgo.
+
+En América Latina el interés por los criptoactivos es alto y las respuestas de las
+autoridades han sido muy distintas: desde la adopción de bitcoin como moneda de curso legal
+en El Salvador hasta prohibiciones motivadas por la estabilidad financiera, la sustitución
+de monedas y el lavado de activos \parencite{Bespalova2025}. En economías emergentes, además,
+el uso de bitcoin puede competir con instrumentos bancarios tradicionales, como los
+depósitos a plazo \parencite{Bas2023}. Para un inversionista peruano la pregunta es
+concreta: si ya invierte en la Bolsa de Valores de Lima (BVL), ¿cuánto riesgo adicional
+asume al comprar bitcoin o ether y qué ocurre con su portafolio si los combina?
+
+Responder esa pregunta exige tres cuidados que no siempre aparecen en los estudios
+disponibles. El primero es la moneda: el inversionista peruano gana y gasta en soles, de
+modo que el rendimiento de un criptoactivo cotizado en dólares incluye también el
+movimiento del tipo de cambio. El segundo es la diferencia de calendarios: los criptoactivos
+cotizan los siete días de la semana, mientras que la BVL solo opera en días hábiles, lo que
+obliga a construir una muestra común para comparar retornos. El tercero es la escala: el
+volumen diario negociado de bitcoin en el mundo es cientos o miles de veces mayor que el
+monto diario negociado en acciones de la BVL (Tabla~\ref{tab:liquidez}), de modo que se
+comparan mercados con liquidez muy distinta.
+
+La mayor parte de la evidencia reciente estudia la relación de los criptoactivos con
+mercados desarrollados, como los de Estados Unidos, China, Japón o Europa
+\parencite{Ibrahim2024,Terraza2024,Ahmed2023,Alsulami2025}, o con economías pequeñas de
+otras regiones \parencite{Kumar2025,AdomDankwa2025}. Los estudios sobre mercados emergentes
+encuentran que la relación cambia según el país y el horizonte de inversión
+\parencite{BongaBonga2025,BongaBonga2026,BenSaida2023}, pero no se encontró, en la revisión
+realizada para este trabajo, un estudio que compare el riesgo de bitcoin y ether con el del
+mercado bursátil peruano medido en soles, con datos actualizados hasta 2026.
+
+Este artículo cubre ese vacío con una pregunta de investigación: \textit{¿cómo se compara el
+perfil riesgo-retorno de bitcoin y ether con el del mercado bursátil peruano, y qué parte de
+su riesgo comparten con él?} El objetivo general es comparar el perfil riesgo-retorno de los
+criptoactivos con el del mercado bursátil local. Los objetivos específicos son:
+(i) medir el retorno, la volatilidad, el ratio de Sharpe, el valor en riesgo (VaR), el VaR
+condicional (CVaR) y la máxima caída de BTC, ETH, el índice S\&P/BVL Perú General y el tipo
+de cambio; (ii) evaluar la normalidad de sus retornos; (iii) estimar su correlación y su
+riesgo sistemático frente a la BVL mediante el modelo de valoración de activos de capital
+(CAPM) y analizar la estabilidad de la beta en el tiempo; (iv) cuantificar el efecto de
+añadir criptoactivos a un portafolio bursátil peruano; y (v) validar la calidad de los datos
+comparando fuentes y vías de extracción.
+
+El aporte del trabajo es doble. En lo empírico, ofrece evidencia para el Perú con datos
+diarios de casi nueve años, en soles y con una muestra común cuidadosamente construida. En
+lo metodológico, la base de datos se obtiene sin descargas manuales, por dos vías
+automatizadas, una interfaz de programación de aplicaciones (API) y \textit{web scraping},
+con parámetros congelados, registro de ejecución y una huella digital SHA-256 que permite
+verificar que los resultados provienen exactamente de los datos declarados. El tipo de
+cambio se obtiene por ambas vías y se comprueba que coinciden.
+
+El resto del artículo se organiza así. La sección~\ref{sec:antecedentes} presenta el marco
+teórico y el estado del arte. La sección~\ref{sec:metodos} describe las fuentes de datos,
+el procedimiento de extracción, la limpieza, las variables y los métodos. La
+sección~\ref{sec:resultados} presenta los resultados, la sección~\ref{sec:discusion} los
+discute frente a la literatura y la sección~\ref{sec:conclusiones} concluye. El
+Anexo~\ref{anexo:datos} detalla el repositorio, los \textit{endpoints}, el diccionario de
+variables y la huella de verificación.

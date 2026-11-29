@@ -1,0 +1,117 @@
+% =====================================================================
+% Artículo científico · Finanzas I (055D) · Unidad II · Tema 72
+% Autor: Andy Donato Mendoza Flores · Código 2024200509B · UNCP
+% Plantilla: PASA (pas.cls, Cambridge University Press), adaptada a la UNCP:
+% logo de la universidad, color verde institucional, textos en español y
+% citas y referencias en APA 7 (biblatex-apa).
+% Compilar con pdfLaTeX + biber.
+% =====================================================================
+\documentclass{pas}
+
+% ---------- Idioma y referencias (APA 7) ----------
+\usepackage[spanish,es-nodecimaldot]{babel} % es-nodecimaldot: punto decimal también en modo matemático (como en las tablas)
+\usepackage{csquotes}
+% La plantilla PASA ya define estas longitudes para su propia bibliografía; se liberan
+% para que biblatex pueda definirlas (si no, aparece «Command \biblabelsep already defined»).
+\let\biblabelsep\relax
+\let\bibparsep\relax
+\usepackage[style=apa,backend=biber,sortcites=true]{biblatex}
+\addbibresource{bibliografia.bib}
+\addbibresource{fuentes_datos.bib}
+\renewcommand*{\bibfont}{\fontsize{9}{11}\selectfont}
+
+% ---------- Paquetes ----------
+\usepackage{makecell,adjustbox}
+\usepackage{float} % [H]: tablas y figuras de Resultados junto a su explicación
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc,arrows.meta}
+\usepackage{xurl}
+
+% babel en español cambia \@roman (números romanos en versalitas); se
+% restaura el original para que no falle ninguna macro interna de la plantilla.
+\makeatletter
+\def\@roman#1{\romannumeral#1}
+\addto\extrasspanish{\def\@roman#1{\romannumeral#1}}
+\makeatother
+
+% ---------- Colores de la UNCP (tomados del logo) ----------
+\definecolor{uncpverde}{RGB}{31,86,17}
+\definecolor{uncpdorado}{RGB}{238,202,25}
+\definecolor{largeblue}{RGB}{31,86,17}      % la plantilla usaba azul (0,51,153)
+\hypersetup{linkcolor=uncpverde, citecolor=uncpverde, urlcolor=uncpverde,
+            anchorcolor=uncpverde, filecolor=uncpverde}
+
+% ---------- Textos de la plantilla en español ----------
+\addto\captionsspanish{%
+  \renewcommand{\tablename}{Tabla}%
+  \renewcommand{\appendixname}{Anexo}%
+  \renewcommand{\abstractname}{Resumen}}
+\makeatletter
+\def\correshead{Autor de correspondencia:}
+\def\citearthead{Cómo citar este artículo:}
+
+% Cabecera de la primera página: curso y logo de la UNCP (sin logo de Cambridge)
+\def\ps@myplain{\let\@mkboth\@gobbletwo
+  \def\@oddhead{\hbox to \textwidth{%
+      \parbox[b]{0.8\textwidth}{\psplainfont
+        {\itshape Finanzas I (055D) · Universidad Nacional del Centro del Perú}\\[2pt]
+        Escuela Profesional de Economía · Unidad II · Periodo 2026-II}%
+      \hfill
+      \raisebox{-6pt}[0pt][0pt]{\includegraphics[height=36pt]{logo_uncp}}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hbox to \textwidth{\psplainfootfont\copyright\ \@cpr\hfill}}%
+  \let\@evenfoot\@oddfoot}
+
+% Títulos de tablas y figuras al estilo APA 7: número en negrita y título en
+% cursiva, ARRIBA del contenido; la nota va debajo.
+\def\fnum@figure{\figurename~\thefigure}
+\def\fnum@table{\tablename~\thetable}
+\long\def\@makecaption#1#2{%
+  \par\noindent{\fontsize{8}{10}\sffamily\bfseries #1}\par
+  \noindent{\fontsize{8}{10}\sffamily\itshape #2}\par\vskip4pt}
+\makeatother
+
+\newcommand{\nota}[1]{\par\vspace{3pt}{\fontsize{7.5}{9}\sffamily\raggedright
+  \noindent\textit{Nota.} #1\par}}
+
+% ---------- Datos del artículo ----------
+\lefttitle{Riesgo de los criptoactivos frente a los activos financieros peruanos}
+\righttitle{A. D. Mendoza Flores}
+\cpr{2026 Andy Donato Mendoza Flores · Trabajo académico de Finanzas I (055D), UNCP}
+
+\articletitt{Artículo científico}
+
+% 1) Título en español e inglés
+\title{Riesgo de los criptoactivos frente a los activos financieros peruanos:
+evidencia de bitcoin, ether y el índice S\&P/BVL Perú General, 2018-2026\\[4pt]
+{\fontsize{13}{16}\selectfont\itshape Risk of crypto-assets versus Peruvian financial
+assets: evidence from bitcoin, ether and the S\&P/BVL Peru General index, 2018-2026}}
+
+% 2) Autor
+\author{\gn{Andy Donato} \sn{Mendoza Flores}}
+\affil{Escuela Profesional de Economía, Facultad de Economía, Universidad Nacional
+del Centro del Perú, Huancayo, Perú. Código de matrícula: 2024200509B}
+\corresp{A. D. Mendoza Flores, correo: e\_2024200509B@uncp.edu.pe}
+\citeauth{Mendoza Flores, A. D. (2026). Riesgo de los criptoactivos frente a los
+activos financieros peruanos: evidencia de bitcoin, ether y el índice S\&P/BVL Perú General, 2018-2026.
+Finanzas I (055D), Universidad Nacional del Centro del Perú.}
+\history{(Datos del 1 de enero de 2018 al 31 de octubre de 2026; fecha de corte congelada en el código)}
+
+% =====================================================================
+\begin{document}
+
+\input{secciones/00_resumen}
+
+\maketitle
+
+\input{secciones/01_introduccion}
+\input{secciones/02_antecedentes}
+\input{secciones/03_metodos}
+\input{secciones/04_resultados}
+\input{secciones/05_discusion}
+\input{secciones/06_conclusiones}
+\input{secciones/07_declaraciones_anexo}
+\input{secciones/08_anexo_matriz}
+\input{secciones/09_anexo_glosario}
+
+\end{document}

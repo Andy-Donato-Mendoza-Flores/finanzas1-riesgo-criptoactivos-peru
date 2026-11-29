@@ -1,0 +1,225 @@
+% =====================================================================
+% Póster del artículo · Finanzas I (055D) · UNCP · Unidad II · Tema 72
+% Autor del artículo y del póster: Andy Donato Mendoza Flores (2024200509B)
+% 109.2 x 88.9 cm horizontal, el mismo formato de los 40 pósteres de literatura.
+% Las figuras se copian de salidas/ (codigo/04_analisis.py).
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=1092mm,paperheight=889mm,margin=20mm]{geometry}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{qrcode}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\setlength{\columnsep}{18mm}
+
+% ---------- Colores de la UNCP ----------
+\definecolor{uncpverde}{RGB}{31,86,17}
+\definecolor{uncpdorado}{RGB}{238,202,25}
+\definecolor{fondo}{RGB}{245,247,242}
+
+% ---------- Recuadros ----------
+\newtcolorbox{caja}[1]{enhanced, colback=white, colframe=uncpverde, boxrule=1.2mm,
+  arc=5mm, left=10mm, right=10mm, top=7mm, bottom=8mm, before skip=0mm, after skip=14mm,
+  colbacktitle=uncpverde, coltitle=white,
+  fonttitle=\bfseries\fontsize{44}{53}\selectfont, toptitle=3mm, bottomtitle=3mm,
+  title={#1}, halign title=flush left, before upper=\raggedright, borderline north={1.5mm}{0mm}{uncpdorado}}
+
+\newcommand{\nota}[1]{\par\vspace{3mm}{\fontsize{22}{27}\selectfont\textit{Nota.} #1\par}}
+\setlist[itemize]{leftmargin=15mm, itemsep=5mm, topsep=3mm, label=\textcolor{uncpverde}{$\blacktriangleright$}}
+
+\begin{document}
+\fontsize{28}{36}\selectfont
+
+% ===================== Encabezado =====================
+\begin{tcolorbox}[enhanced, colback=uncpverde, colframe=uncpverde, arc=0mm, boxrule=0mm,
+  left=12mm, right=12mm, top=10mm, bottom=10mm, after skip=6mm,
+  borderline south={3mm}{0mm}{uncpdorado}]
+  \begin{minipage}[c]{0.11\textwidth}
+    \centering
+    \begin{tcolorbox}[colback=white,colframe=white,arc=4mm,boxrule=0mm,left=3mm,right=3mm,top=3mm,bottom=3mm]
+      \centering\includegraphics[width=\linewidth]{logo_uncp.png}
+    \end{tcolorbox}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.74\textwidth}
+    \centering\color{white}
+    {\bfseries\fontsize{88}{102}\selectfont Riesgo de los criptoactivos frente a los activos
+    financieros peruanos\par}
+    \vspace{7mm}
+    {\fontsize{44}{54}\selectfont Bitcoin y ether frente al índice S\&P/BVL Perú General, en soles, 2018-2026\par}
+    \vspace{9mm}
+    {\fontsize{36}{46}\selectfont
+    \textbf{Autor del artículo:} Andy Donato Mendoza Flores\quad\textbullet\quad
+    \textbf{Autor del póster:} Andy Donato Mendoza Flores\par
+    \vspace{3mm}
+    {\fontsize{32}{40}\selectfont Escuela Profesional de Economía, Universidad Nacional del Centro del Perú\,·\,
+    Finanzas I (055D), 2026-II\,·\,Docente: Dr. Ciro Iván Machacuay Meza\par}}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.11\textwidth}
+    \centering
+    \begin{tcolorbox}[colback=white,colframe=white,arc=4mm,boxrule=0mm,left=3mm,right=3mm,top=3mm,bottom=3mm]
+      \centering\includegraphics[width=\linewidth]{logo_economia.png}
+    \end{tcolorbox}
+  \end{minipage}
+\end{tcolorbox}
+
+\begin{multicols*}{3}
+
+% ===================== Columna 1 =====================
+\begin{caja}{Contexto}
+Bitcoin (BTC) y ether (ETH) son los dos criptoactivos más grandes del mundo y son conocidos
+por sus subidas y caídas bruscas. Un inversionista peruano que los compra paga en dólares,
+pero mide su resultado en soles y suele compararlos con la Bolsa de Valores de Lima (BVL).
+\end{caja}
+
+\begin{caja}{Problema}
+Los estudios recientes comparan los criptoactivos con bolsas grandes, como la de Estados
+Unidos o las del G7. Falta saber \textbf{cuánto más riesgosos son frente a la bolsa peruana}
+y \textbf{qué parte de su riesgo comparten con ella}, que es lo que decide si sirven para
+diversificar.
+\end{caja}
+
+\begin{caja}{Objetivo}
+Comparar el perfil riesgo-retorno de BTC y ETH con el del índice S\&P/BVL Perú General,
+desde la perspectiva de un inversionista que mide sus resultados en soles, del 1 de enero de
+2018 al 31 de octubre de 2026.
+\end{caja}
+
+\begin{caja}{Metodología}
+\begin{itemize}
+  \item \textbf{Datos por dos vías automatizadas.} API: Yahoo Finance (BTC-USD, ETH-USD),
+        CoinGecko (validación) y BCRPData (tipo de cambio y tasa de referencia).
+        \textit{Web scraping}: páginas HTML de BCRPData (índice S\&P/BVL, monto negociado y
+        tipo de cambio).
+  \item \textbf{Muestra:} 3\,226 días; 2\,204 retornos en los días hábiles de la BVL.
+  \item \textbf{Riesgo total:} volatilidad, ratio de Sharpe, VaR y CVaR históricos,
+        máxima caída y pruebas de normalidad.
+  \item \textbf{Riesgo compartido:} correlaciones y CAPM con errores de Newey-West:
+\end{itemize}
+\[ r_{i,t}-r_{f,t}=\alpha_i+\beta_i\,(r_{m,t}-r_{f,t})+\varepsilon_{i,t} \]
+\begin{itemize}
+  \item \textbf{Diversificación:} portafolios BVL + cripto y frontera de Markowitz
+        (5\,151 combinaciones con pasos de 1\,\%).
+\end{itemize}
+\end{caja}
+
+\columnbreak
+
+% ===================== Columna 2 =====================
+\begin{caja}{Resultados (1): riesgo total}
+\centering
+{\fontsize{27}{35}\selectfont
+\begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  En soles & \multicolumn{1}{c}{Retorno} & \multicolumn{1}{c}{Volatilidad}
+    & \multicolumn{1}{c}{Sharpe} & \multicolumn{1}{c}{Máxima} \\
+  & \multicolumn{1}{c}{anual \%} & \multicolumn{1}{c}{anual \%} & & \multicolumn{1}{c}{caída \%} \\
+  \midrule
+  Bitcoin (BTC)   & 19.23 & 63.47 & 0.244 & \textminus 80.58 \\
+  Ether (ETH)     & 10.38 & 83.70 & 0.080 & \textminus 93.24 \\
+  Índice BVL & 11.31 & 18.71 & 0.406 & \textminus 37.08 \\
+  \bottomrule
+\end{tabular}\par}
+\raggedright
+\nota{Elaboración propia con datos de Yahoo Finance y BCRPData.}
+\vspace{5mm}
+\centering\includegraphics[width=0.86\linewidth]{figuras/figura2_volatilidad_movil.pdf}\par\raggedright
+\nota{Volatilidad anualizada (\%), ventana móvil de 63 días hábiles. A: la OMS declara la
+pandemia; B: quiebra de FTX; C: aprobación de los ETF de bitcoin al contado.}
+\vspace{4mm}
+La volatilidad de BTC y ETH es \textbf{tres a cuatro veces} la de la bolsa peruana, y
+ningún activo sigue una distribución normal.
+\end{caja}
+
+% ===================== Columna 2 (cont.) =====================
+\begin{caja}{Resultados (2): riesgo compartido con la bolsa}
+\centering
+{\fontsize{27}{35}\selectfont
+\begin{tabular}{@{}lrrrr@{}}
+  \toprule
+  & \multicolumn{1}{c}{Beta} & \multicolumn{1}{c}{EE (NW)} & \multicolumn{1}{c}{$R^2$}
+    & \multicolumn{1}{c}{Correlación} \\
+  \midrule
+  BTC & 0.682 & 0.177 & 0.040 & 0.20 \\
+  ETH & 0.973 & 0.218 & 0.047 & 0.22 \\
+  \bottomrule
+\end{tabular}\par}
+\raggedright
+\nota{Elaboración propia. CAPM frente al índice S\&P/BVL Perú General, 2\,204 días.}
+\vspace{4mm}
+Las betas son significativas, pero la bolsa peruana explica \textbf{menos del 5\,\%} de la
+variación de BTC y ETH: su riesgo es, en su mayor parte, propio.
+\end{caja}
+
+\begin{caja}{Conclusiones}
+\begin{itemize}
+  \item BTC y ETH son mucho más riesgosos que la bolsa peruana, con caídas de más del 80\,\%.
+  \item Su riesgo se comparte poco con la bolsa limeña; por eso, en dosis pequeñas mejoraron
+        la relación riesgo-retorno.
+  \item Las dos vías de datos coinciden: el tipo de cambio por API y por \textit{scraping} es
+        igual en el 100\,\% de los días.
+  \item Los resultados son históricos y no son una recomendación de inversión.
+\end{itemize}
+\end{caja}
+
+\columnbreak
+
+% ===================== Columna 3 =====================
+\begin{caja}{Resultados (3): gráfico destacado}
+\includegraphics[width=\linewidth]{figuras/figura10_frontera_eficiente.pdf}
+\nota{Elaboración propia. Frontera eficiente con el índice S\&P/BVL, BTC y ETH (pesos de
+1\,\%, sin ventas en corto, rebalanceo diario).}
+\vspace{4mm}
+\begin{itemize}
+  \item Con \textbf{5\,\% de BTC}, el ratio de Sharpe subió de 0.406 a \textbf{0.478} y la
+        volatilidad no aumentó (18.71\,\% a 18.65\,\%).
+  \item La cartera de mínima varianza tiene 97\,\% en la bolsa y 3\,\% en BTC.
+  \item ETH casi no aporta diversificación: se mueve junto con BTC (correlación 0.818).
+\end{itemize}
+\end{caja}
+
+
+
+\begin{caja}{Fuente de datos y código QR del repositorio}
+\begin{minipage}[c]{0.6\linewidth}
+\raggedright
+\textbf{Fuentes:} Yahoo Finance (API \texttt{yfinance}), CoinGecko (API) y Banco Central de
+Reserva del Perú, BCRPData (API y páginas HTML).\par
+\vspace{3mm}
+\textbf{Periodo:} 01-01-2018 a 31-10-2026.\par
+\vspace{3mm}
+\textbf{SHA-256 de la base procesada:}\\
+{\fontsize{21}{26}\selectfont\texttt{1292c6c170846f5991fb7ab0d76beef7}\\
+\texttt{692f38d3aa728f441d1d7646e76d8114}}\par
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\centering
+\qrcode[height=0.95\linewidth]{https://github.com/Andy-Donato-Mendoza-Flores/finanzas1-riesgo-criptoactivos-peru}\par
+\vspace{2mm}
+{\fontsize{22}{27}\selectfont Código y datos}
+\end{minipage}\par
+\vspace{4mm}
+{\fontsize{22}{27}\selectfont\url{https://github.com/Andy-Donato-Mendoza-Flores/finanzas1-riesgo-criptoactivos-peru}\par}
+\end{caja}
+
+\end{multicols*}
+
+\end{document}

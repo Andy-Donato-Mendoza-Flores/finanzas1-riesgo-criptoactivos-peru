@@ -1,0 +1,54 @@
+% ---------- Anexo B. Reproducción y verificación ----------
+\clearpage
+\section{Reproducción y verificación de los resultados}
+\label{anexo:reproduccion}
+
+Cualquier persona puede reproducir la base y los resultados con los pasos siguientes. Los
+datos crudos del repositorio son la evidencia original de la extracción; si las fuentes
+revisan sus series en el futuro, una nueva ejecución puede producir pequeñas diferencias,
+por lo que la huella SHA-256 declarada se coteja contra el archivo entregado.
+
+\begin{enumerate}\setlength\itemsep{1pt}
+  \item Clonar el repositorio e instalar las versiones exactas de las librerías:
+        \texttt{pip install -r requirements.txt}.
+  \item Definir la variable de entorno \texttt{COINGECKO\_DEMO\_API\_KEY} (ver
+        \texttt{.env.example}); la clave nunca se escribe en el código.
+  \item Ejecutar, en orden, \texttt{01\_extraccion\_api.py}, \texttt{02\_scraping\_web.py},
+        \texttt{03\_limpieza\_datos.py} y \texttt{04\_analisis.py}.
+  \item Verificar la huella de la base procesada y comparar las tablas de
+        \texttt{/salidas} con las del artículo.
+\end{enumerate}
+
+La Tabla~\ref{lst:fragmentos} muestra los fragmentos centrales de cada vía de extracción y
+de la verificación de la huella, tomados de los programas del repositorio.
+
+\begin{table*}[!t]
+\caption{Fragmentos del código de extracción y de verificación}
+\label{lst:fragmentos}
+\footnotesize
+\begin{verbatim}
+# Vía 1 (API): Yahoo Finance con yfinance, periodo congelado
+datos = yf.download(ticker, start=FECHA_INICIO, end=fin_exclusivo,
+                    interval="1d", auto_adjust=False, actions=False, progress=False)
+
+# Vía 1 (API): BCRPData, una serie por consulta
+url = (f"https://estadisticas.bcrp.gob.pe/estadisticas/series/api/"
+       f"{codigo}/json/{FECHA_INICIO}/{FECHA_CORTE}/esp")
+
+# Vía 2 (web scraping): páginas HTML de BCRPData, una por año
+PLANTILLA_URL = DOMINIO + "/estadisticas/series/diarias/resultados/{codigo}/html/{inicio}/{fin}/"
+sopa = BeautifulSoup(html, "html.parser")
+for celda_fecha in sopa.select("td.periodo"):
+    celda_valor = celda_fecha.find_next("td", class_="dato")
+
+# Verificación de la huella de la base procesada
+import hashlib
+from pathlib import Path
+archivo = Path("datos_procesados/datos_procesados_2024200509B.csv")
+print(hashlib.sha256(archivo.read_bytes()).hexdigest())
+# Resultado esperado:
+# 1292c6c170846f5991fb7ab0d76beef7692f38d3aa728f441d1d7646e76d8114
+\end{verbatim}
+\nota{Fragmentos de \texttt{01\_extraccion\_api.py}, \texttt{02\_scraping\_web.py} y de la
+verificación descrita en el README. Elaboración propia.}
+\end{table*}

@@ -1,0 +1,225 @@
+% ---------- 7) Materiales y métodos ----------
+\section{Materiales y métodos}
+\label{sec:metodos}
+
+\subsection{Diseño de la investigación}
+El estudio es cuantitativo, no experimental, longitudinal y de alcance descriptivo y
+correlacional. Trabaja con datos diarios de mercado desde el 1 de enero de 2018 hasta el 31
+de octubre de 2026. Ambas fechas se fijaron como constantes en el código (no se usa la
+fecha del día de ejecución), de modo que cualquier persona que vuelva a correr los
+programas solicita exactamente el mismo periodo. La unidad de análisis es el día y la
+llave de unión entre fuentes es la fecha. Todo el proceso se programó en Python 3.13.18 con
+\texttt{pandas} 2.2.3, \texttt{numpy} 2.4.6, \texttt{requests} 2.32.4, \texttt{yfinance}
+1.8.0, \texttt{beautifulsoup4} 4.13.5, \texttt{scipy} 1.16.3, \texttt{statsmodels} 0.15.0 y
+\texttt{matplotlib} 3.10.0, en cuatro programas que se ejecutan en orden: extracción por API,
+\textit{web scraping}, limpieza y análisis.
+
+\subsection{Fuentes de datos y procedimiento de extracción}
+La Tabla~\ref{tab:fuentes} resume las fuentes, la vía por la que se obtuvo cada serie y el
+número de observaciones con dato propio en la base procesada. Ninguna serie se descargó
+manualmente.
+
+\begin{table*}[!t]
+\caption{Fuentes de datos, vías de extracción y observaciones}
+\label{tab:fuentes}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla11}\end{adjustbox}
+\nota{Observaciones con dato propio en la base procesada (los días rellenados no se
+cuentan). La variable indicada es una de las que aporta cada fuente; el diccionario completo
+está en el Anexo~\ref{anexo:datos}. Elaboración propia con datos de
+\textcite{Yahoo2026}, \textcite{CoinGecko2026} y \textcite{BCRP2026}.}
+\end{table*}
+
+La Figura~\ref{fig:flujo} resume el flujo completo, desde las fuentes hasta las tablas y
+figuras del artículo.
+
+\begin{figure*}[!t]
+\caption{Flujo de obtención, limpieza y análisis de los datos}
+\label{fig:flujo}
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,
+  caja/.style={draw=uncpverde, line width=0.8pt, rounded corners=2pt, align=center,
+               fill=uncpverde!6, minimum height=12mm, text width=25mm},
+  fuente/.style={caja, fill=white, text width=31mm, minimum height=10mm},
+  flecha/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, draw=uncpverde}]
+  \node[fuente] (yahoo) at (0,0)     {Yahoo Finance (\texttt{yfinance})\\ BTC-USD, ETH-USD};
+  \node[fuente] (cg)    at (0,-1.3)  {CoinGecko API\\ \texttt{market\_chart/range}};
+  \node[fuente] (bapi)  at (0,-2.6)  {BCRPData API (JSON)\\ PD04638PD, PD12301MD};
+  \node[fuente] (bweb)  at (0,-3.9)  {BCRPData (páginas HTML)\\ PD38026MD, PD04696MD,\\ PD04638PD};
+  \node[caja] (v1)       at (4.0,-1.3) {\textbf{01} Extracción\\ por API};
+  \node[caja] (v2)       at (4.0,-3.9) {\textbf{02} \textit{Web scraping}\\ (BeautifulSoup)};
+  \node[caja] (crudos)   at (7.4,-2.6) {\textbf{Datos crudos}\\ CSV, JSON y HTML\\ sin editar};
+  \node[caja] (limpieza) at (10.8,-2.6) {\textbf{03} Limpieza\\ días hábiles, soles,\\ marcas};
+  \node[caja] (base)     at (14.2,-1.3) {\textbf{Base procesada}\\ 3\,226 $\times$ 19\\ huella SHA-256};
+  \node[caja] (analisis) at (14.2,-3.9) {\textbf{04} Análisis\\ 12 tablas y 12 figuras};
+  \node[caja, fill=white] (log) at (10.8,-0.4) {Bitácora (hora de Lima) y parámetros congelados};
+  \draw[flecha] (yahoo.east) -- (v1.west);
+  \draw[flecha] (cg.east) -- (v1.west);
+  \draw[flecha] (bapi.east) -- (v1.west);
+  \draw[flecha] (bweb.east) -- (v2.west);
+  \draw[flecha] (v1.east) -- (crudos.west);
+  \draw[flecha] (v2.east) -- (crudos.west);
+  \draw[flecha] (crudos) -- (limpieza);
+  \draw[flecha] (limpieza.east) -- (base.west);
+  \draw[flecha] (base) -- (analisis);
+\end{tikzpicture}
+\nota{Los números indican el programa del repositorio que realiza cada paso. El tipo de cambio
+(PD04638PD) llega por las dos vías. Elaboración propia.}
+\end{figure*}
+
+\paragraph{Vía 1: interfaces de programación (API)}
+Los precios de cierre y el volumen diario de bitcoin y ether en dólares se obtuvieron de
+Yahoo Finance mediante la librería \texttt{yfinance}, con los símbolos \texttt{BTC-USD} y
+\texttt{ETH-USD} \parencite{Yahoo2026}; cada serie tiene 3\,226 observaciones diarias. Para
+validar esos precios y obtener la capitalización de mercado se consultó la API de CoinGecko
+\parencite{CoinGecko2026}, en su \textit{endpoint} \texttt{/coins/\{id\}/market\_chart/range}.
+El plan gratuito de esta API solo entrega los últimos 365 días de historia, por lo que se
+usó la ventana de 2026 (304 días) y la serie larga proviene de Yahoo Finance; esta
+limitación se documenta en el repositorio. Del Banco Central de Reserva del Perú se
+obtuvieron, por su API en formato JSON, el tipo de cambio interbancario de venta (serie
+PD04638PD) y la tasa de referencia de la política monetaria (PD12301MD), que se usa como
+tasa libre de riesgo \parencite{BCRP2026}. Cada consulta pide una sola serie, porque las
+consultas con varias series pueden desalinear los valores.
+
+\paragraph{Vía 2: \textit{web scraping}}
+El nivel del índice S\&P/BVL Perú General (PD38026MD) y el monto negociado en acciones de la
+BVL (PD04696MD) se obtuvieron rastreando las páginas HTML de resultados del portal BCRPData.
+El programa recorre el periodo año por año (nueve páginas por serie), guarda cada página tal
+como llegó y extrae la tabla con \texttt{BeautifulSoup}, tomando cada celda de fecha
+(\texttt{td.periodo}, con fechas del tipo «03Ene18») y la celda de valor que le sigue
+(\texttt{td.dato}). El índice publicado por el BCRP con este código corresponde al S\&P/BVL
+Perú General, sucesor del antiguo Índice General de la BVL: su primer valor de la muestra,
+19\,974.4 puntos, coincide con el cierre de 2017 del S\&P/BVL Perú General reportado por el
+\textcite{BN2017}. Por esta misma vía se obtuvo también el tipo de cambio (PD04638PD), de
+modo que esta variable llega por las dos vías y puede contrastarse
+(sección~\ref{sec:validacion}).
+
+\paragraph{Ética del rastreo}
+Antes de rastrear, el programa consulta el archivo \texttt{robots.txt} del portal. El 22 de
+noviembre de 2026 el servidor respondió con el código HTTP 404 y el 26 de noviembre con el
+código 577, no estándar; en ninguno de los dos casos había reglas que restringieran la ruta
+de resultados, y las páginas de datos respondieron con el código 200. Cada solicitud se
+identifica con un \textit{User-Agent} que incluye el correo institucional del autor, se
+espera 1.5 segundos entre solicitudes, se limita a tres intentos con un tiempo máximo de
+120 segundos y no se recogen datos personales. La clave de la API de CoinGecko se lee de una
+variable de entorno y no figura en el código.
+
+\paragraph{Trazabilidad}
+Los datos crudos se guardan sin editar (archivos CSV y JSON de las API y las páginas HTML del
+rastreo), y cada paso queda registrado en un archivo de bitácora con la fecha y la hora de
+Lima. La base procesada se acompaña de su huella SHA-256, que permite verificar que el
+archivo entregado es exactamente el que produjo los resultados (ver Anexo~\ref{anexo:reproduccion}).
+
+\subsection{Limpieza y construcción de la base}
+La limpieza parte de un calendario diario completo entre las fechas de inicio y de corte. Se
+consideró día hábil de la BVL aquel día de semana con índice publicado y monto negociado
+mayor que cero; con esta regla se excluyeron 24 feriados (7 sin monto registrado y 17 con
+monto igual a cero). El 21 de junio de 2024 la fuente registra un valor del índice de
+22\,521.03 que salta más de 10\,\% y se revierte al día siguiente; el dato aparece igual en
+la API y en la página web, por lo que no es un error de extracción. No se borró: se marcó
+con una variable indicadora y se excluyó de la muestra común. El tipo de cambio y la tasa de
+referencia de los fines de semana y feriados se rellenaron con el último valor vigente
+(1\,024 días), con una marca que identifica esos días. Los retornos diarios extremos se
+identificaron con la regla de Tukey (tres veces el rango intercuartílico) y se conservaron,
+porque en estos mercados son información y no ruido. Los precios en dólares se convirtieron
+a soles multiplicándolos por el tipo de cambio del día:
+\begin{equation}
+  P^{\text{S/}}_{i,t} = P^{\text{US\$}}_{i,t}\times TC_t .
+\end{equation}
+La base procesada tiene 3\,226 filas y 19 columnas. Su huella SHA-256 figura en el
+Anexo~\ref{anexo:datos}.
+
+\subsection{Variables}
+Las variables sustantivas son: el precio de bitcoin y de ether (en dólares y en soles), su
+volumen negociado, el nivel del índice S\&P/BVL Perú General, el monto negociado en acciones
+de la BVL, el tipo de cambio interbancario de venta (por API y por \textit{scraping}), la tasa
+de referencia del BCRP y la capitalización de mercado de bitcoin y ether. A partir de ellas se
+construyen los retornos, la volatilidad, las correlaciones y las demás medidas. El
+diccionario completo, con la unidad, la fuente y el \textit{endpoint} de cada variable, está
+en el repositorio.
+
+\subsection{Métodos}
+
+\paragraph{Muestra común y retornos}
+Como los criptoactivos cotizan todos los días y la BVL solo los días hábiles, la comparación
+se hace en la muestra común de días hábiles de la BVL, sin el dato anómalo. El retorno de
+cada activo $i$ entre dos días hábiles consecutivos es logarítmico,
+\begin{equation}
+  r_{i,t} = \ln\!\left(\frac{P_{i,t}}{P_{i,t-1}}\right),
+\end{equation}
+de modo que el retorno de un criptoactivo incluye lo ocurrido en fines de semana y feriados.
+La muestra común tiene 2\,204 retornos entre el 4 de enero de 2018 y el 30 de octubre de 2026
+(8.82 años). Para anualizar se usa el número promedio de observaciones por año,
+$k = 2\,204/8.82 = 249.93$: el retorno anual es $k\,\bar{r}_i$ y la volatilidad anual,
+$\sigma_i\sqrt{k}$.
+
+\paragraph{Tasa libre de riesgo y ratio de Sharpe}
+La tasa libre de riesgo diaria se obtiene de la tasa de referencia del BCRP del día hábil
+anterior, $i_{t-1}$, proporcional a los días calendario $d_t$ transcurridos:
+\begin{equation}
+  r_{f,t} = \ln(1+i_{t-1})\,\frac{d_t}{365}.
+\end{equation}
+El ratio de Sharpe anual es
+\begin{equation}
+  S_i = \frac{\overline{r_{i}-r_{f}}}{\sigma\left(r_{i}-r_{f}\right)}\sqrt{k}.
+\end{equation}
+
+\paragraph{Riesgo de pérdida}
+El VaR histórico al nivel de confianza $\alpha$ es el cuantil $1-\alpha$ de los retornos,
+con signo cambiado, y el CVaR es el promedio de los retornos que caen por debajo de ese
+cuantil:
+\begin{equation}
+  \mathrm{VaR}_{\alpha} = -q_{1-\alpha}(r_i), \qquad
+  \mathrm{CVaR}_{\alpha} = -\mathrm{E}\left[\,r_i \mid r_i \le q_{1-\alpha}(r_i)\right].
+\end{equation}
+Se calculan al 95\,\% y al 99\,\%. Para mostrar el error de suponer normalidad, se calcula
+también el VaR normal al 99\,\%, $-(\bar{r}_i + z_{0.01}\,\sigma_i)$. La máxima caída se
+obtiene del valor acumulado $V_t = \exp\left(\sum_{s\le t} r_{i,s}\right)$:
+\begin{equation}
+  \mathrm{MDD}_i = \min_t\left(\frac{V_t}{\max_{s\le t} V_s} - 1\right).
+\end{equation}
+
+\paragraph{Pruebas estadísticas}
+La normalidad de los retornos se contrasta con la prueba de Jarque-Bera y su
+estacionariedad con la prueba de Dickey-Fuller aumentada, con el número de rezagos elegido
+por el criterio de Akaike. La relación entre activos se mide con los coeficientes de
+correlación de Pearson y de Spearman, este último menos sensible a los valores extremos. La
+igualdad de varianzas entre cada criptoactivo y el índice se contrasta con la prueba de
+Brown-Forsythe.
+
+\paragraph{CAPM}
+El riesgo sistemático de cada criptoactivo frente a la bolsa peruana se estima con el
+modelo de mercado del CAPM en excesos de retorno, tomando el índice S\&P/BVL Perú General
+como cartera de mercado:
+\begin{equation}
+  r_{i,t} - r_{f,t} = \alpha_i + \beta_i\left(r_{m,t} - r_{f,t}\right) + \varepsilon_{i,t}.
+  \label{eq:capm}
+\end{equation}
+Los parámetros se estiman por mínimos cuadrados ordinarios con errores estándar de Newey-West
+con cinco rezagos (aproximadamente una semana de días hábiles). Además de la hipótesis
+$\beta_i=0$, se contrasta $\beta_i=1$, es decir, si el criptoactivo es tan sensible como el
+propio mercado. La estabilidad de la beta se analiza en cuatro subperiodos (2018-2019,
+2020-2021, 2022-2023 y 2024-2026) y con ventanas móviles: 63 días hábiles para la
+volatilidad (unos tres meses), 126 para la correlación (unos seis meses) y 252 para la beta
+(un año).
+
+\paragraph{Portafolios}
+Para medir el efecto de añadir criptoactivos a un portafolio bursátil peruano se combinan el
+índice y un criptoactivo con pesos $w \in \{0, 1, 2, 5, 10, 20\}$\,\%, con rebalanceo diario y
+sin costos de transacción. El retorno del portafolio se calcula con los retornos simples
+$R_{i,t} = e^{r_{i,t}}-1$:
+\begin{equation}
+  r_{p,t} = \ln\!\left[1 + (1-w)\,R_{m,t} + w\,R_{c,t}\right].
+\end{equation}
+Por último, se evalúan todas las combinaciones de pesos no negativos del índice, BTC y ETH
+que suman 100\,\%, en pasos de 1\,\% (5\,151 portafolios), para trazar la frontera eficiente
+de \textcite{Markowitz1952} e identificar los portafolios de mínima varianza y de máximo
+ratio de Sharpe. El procedimiento no usa números aleatorios, por lo que no requiere semilla.
+
+\paragraph{Validación y liquidez}
+\label{sec:validacion}
+La calidad de los datos se verifica de dos formas: comparando los precios de Yahoo Finance
+con los de CoinGecko en la ventana común de 2026, y comparando el tipo de cambio obtenido
+por la API con el obtenido por \textit{scraping}. Para dimensionar la liquidez, se compara
+cada año el monto promedio diario negociado en acciones de la BVL con el volumen promedio
+diario de bitcoin y ether, convertido a soles.

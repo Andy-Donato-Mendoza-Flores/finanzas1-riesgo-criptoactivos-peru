@@ -1,0 +1,100 @@
+% ---------- Declaraciones ----------
+\paragraph{Disponibilidad de datos y código}
+Los datos crudos, la base procesada, los programas de extracción, limpieza y análisis, el
+diccionario de variables y el registro de ejecución están en
+\url{https://github.com/Andy-Donato-Mendoza-Flores/finanzas1-riesgo-criptoactivos-peru}
+(Anexo~\ref{anexo:datos}).
+
+\paragraph{Normas éticas}
+Se usaron solo datos públicos de mercado, sin información personal. El rastreo web respetó
+las condiciones descritas en la sección~\ref{sec:metodos}: consulta previa del archivo
+\texttt{robots.txt}, identificación del programa con el correo institucional del autor y
+pausas entre solicitudes.
+
+\paragraph{Financiamiento y conflicto de intereses}
+Este trabajo no recibió financiamiento. El autor declara no tener conflictos de intereses.
+
+\paragraph{Uso de herramientas de inteligencia artificial}
+Se utilizó un asistente de inteligencia artificial (Claude, de Anthropic) como apoyo para
+escribir y depurar el código de extracción y análisis, y para redactar un borrador del texto.
+El autor revisó el borrador, ejecutó todos los programas, contrastó cada cifra con las salidas
+del análisis y es responsable del contenido del artículo.
+
+% ---------- 11) Referencias (en página nueva) ----------
+\clearpage
+\printbibliography[title={Referencias}]
+
+% ---------- 12) Anexo de datos y código ----------
+\clearpage
+\appendix
+\section{Datos y código}
+\label{anexo:datos}
+
+\paragraph{Repositorio}
+\url{https://github.com/Andy-Donato-Mendoza-Flores/finanzas1-riesgo-criptoactivos-peru}
+
+\paragraph{Periodo y fecha de corte}
+Del 1 de enero de 2018 al 31 de octubre de 2026. Ambas fechas están congeladas como
+constantes (\texttt{FECHA\_INICIO} y \texttt{FECHA\_CORTE}) en todos los programas. Extracción
+realizada el 22 de noviembre de 2026; el tipo de cambio por \textit{web scraping}, el 26 de
+noviembre de 2026.
+
+\paragraph{Orden de ejecución}
+\texttt{codigo/01\_extraccion\_api.py} (vía 1) $\rightarrow$
+\texttt{codigo/02\_scraping\_web.py} (vía 2) $\rightarrow$
+\texttt{codigo/03\_limpieza\_datos.py} $\rightarrow$
+\texttt{codigo/04\_analisis.py}, que al final ejecuta
+\texttt{codigo/05\_tablas\_latex.py} para dar formato a las tablas.
+
+\paragraph{\textit{Endpoints}}
+\begin{itemize}\setlength\itemsep{1pt}
+  \item Yahoo Finance (librería \texttt{yfinance}): símbolos \texttt{BTC-USD} y \texttt{ETH-USD}.
+  \item CoinGecko: \url{https://api.coingecko.com/api/v3/coins/{id}/market_chart/range},
+        con \texttt{id} = \texttt{bitcoin} y \texttt{ethereum}.
+  \item BCRPData, API:
+        \url{https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{codigo}/json/2018-01-01/2026-10-31/esp},
+        para PD04638PD y PD12301MD.
+  \item BCRPData, páginas HTML:
+        \url{https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/{codigo}/html/{inicio}/{fin}/},
+        para PD38026MD, PD04696MD y PD04638PD (una página por año).
+\end{itemize}
+
+\paragraph{Diccionario de variables de la base procesada}
+La Tabla~\ref{tab:diccionario} describe las 19 columnas de \texttt{datos\_procesados\_2024200509B.csv}
+(3\,226 filas). La definición completa, con el \textit{endpoint} de cada variable, está en
+\texttt{diccionario\_variables.md}.
+
+\begin{table*}[!t]
+\caption{Diccionario de variables de la base procesada}
+\label{tab:diccionario}
+\centering\footnotesize
+\begin{tabular}{@{}l p{0.5\textwidth} l l@{}}
+\toprule
+Variable & Definición & Unidad & Fuente \\
+\midrule
+\texttt{fecha} & Día calendario & AAAA-MM-DD & Calendario \\
+\texttt{dia\_habil\_bvl} & 1 si la BVL operó (día de semana, índice publicado y monto mayor que cero) & 0/1 & Derivada \\
+\texttt{precio\_btc\_usd} & Precio de cierre de bitcoin & US\$ & Yahoo Finance (API) \\
+\texttt{precio\_eth\_usd} & Precio de cierre de ether & US\$ & Yahoo Finance (API) \\
+\texttt{volumen\_btc\_usd} & Volumen negociado de bitcoin & US\$ & Yahoo Finance (API) \\
+\texttt{volumen\_eth\_usd} & Volumen negociado de ether & US\$ & Yahoo Finance (API) \\
+\texttt{tc\_venta} & Tipo de cambio interbancario venta (PD04638PD), con relleno del último valor vigente & S/ por US\$ & BCRPData (API) \\
+\texttt{tc\_venta\_html} & Tipo de cambio interbancario venta (PD04638PD), sin relleno, 3 decimales & S/ por US\$ & BCRPData (\textit{scraping}) \\
+\texttt{tasa\_referencia} & Tasa de referencia de la política monetaria (PD12301MD) & \% & BCRPData (API) \\
+\texttt{imputado\_bcrp} & 1 si el tipo de cambio y la tasa se rellenaron & 0/1 & Derivada \\
+\texttt{precio\_btc\_pen} & precio\_btc\_usd $\times$ tc\_venta & S/ & Derivada \\
+\texttt{precio\_eth\_pen} & precio\_eth\_usd $\times$ tc\_venta & S/ & Derivada \\
+\texttt{indice\_bvl} & Índice S\&P/BVL Perú General (PD38026MD) & Puntos & BCRPData (\textit{scraping}) \\
+\texttt{monto\_negociado\_bvl} & Monto negociado en acciones de la BVL (PD04696MD) & Millones de S/ & BCRPData (\textit{scraping}) \\
+\texttt{anomalo\_bvl} & 1 en el dato anómalo de la fuente (21-06-2024) & 0/1 & Derivada \\
+\texttt{precio\_btc\_cg\_usd} & Precio de bitcoin (ventana 2026) & US\$ & CoinGecko (API) \\
+\texttt{cap\_mercado\_btc\_usd} & Capitalización de mercado de bitcoin (ventana 2026) & US\$ & CoinGecko (API) \\
+\texttt{precio\_eth\_cg\_usd} & Precio de ether (ventana 2026) & US\$ & CoinGecko (API) \\
+\texttt{cap\_mercado\_eth\_usd} & Capitalización de mercado de ether (ventana 2026) & US\$ & CoinGecko (API) \\
+\bottomrule
+\end{tabular}
+\nota{Elaboración propia.}
+\end{table*}
+
+\paragraph{Huella de verificación (SHA-256) de la base procesada}
+{\scriptsize\texttt{1292c6c170846f5991fb7ab0d76beef7}\\\texttt{692f38d3aa728f441d1d7646e76d8114}}

@@ -1,0 +1,360 @@
+% ---------- 8) Resultados ----------
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Evolución de los precios}
+La Figura~\ref{fig:precios} muestra la evolución de los precios en soles, con base 100 al
+inicio de la muestra y en escala logarítmica, para que los cambios porcentuales se vean del
+mismo tamaño en cualquier nivel de precio. Las letras marcan tres eventos de referencia: la
+declaración de la COVID-19 como pandemia por la Organización Mundial de la Salud
+\parencite[A;][]{OMS2020}, la quiebra de la plataforma FTX \parencite[B;][]{AlJazeera2022} y
+la aprobación de los fondos cotizados de bitcoin al contado por la Comisión de Bolsa y
+Valores de Estados Unidos \parencite[C;][]{SEC2024}. La escala del eje permite apreciar la
+diferencia de amplitud entre los movimientos de los criptoactivos y los del índice bursátil
+y del tipo de cambio.
+
+\begin{figure*}[!t]
+\caption{Evolución de los precios en soles (base 100, escala logarítmica)}
+\label{fig:precios}
+\includegraphics[width=\textwidth]{figuras/figura1_precios_base100.pdf}
+\nota{A = la OMS declara la pandemia de COVID-19 (11-03-2020); B = FTX se declara en quiebra
+(11-11-2022); C = la SEC aprueba los ETF de bitcoin al contado (10-01-2024). Elaboración
+propia con datos de \textcite{Yahoo2026} y \textcite{BCRP2026}.}
+\end{figure*}
+
+\subsection{Distribución de los retornos}
+La Tabla~\ref{tab:descriptivos} resume los retornos logarítmicos diarios de la muestra
+común. Los cuatro activos medidos en soles tienen asimetría negativa y curtosis en exceso
+elevada: 11.07 en bitcoin, 8.87 en ether, 8.16 en el índice y 9.31 en el tipo de cambio. La
+prueba de Jarque-Bera rechaza la normalidad en todos los casos, con valores $p$ prácticamente
+nulos. Los días extremos lo confirman: el peor retorno diario fue de $-45.44$\,\% en bitcoin y
+de $-54.04$\,\% en ether, frente a $-11.01$\,\% en el índice, registrado el 12 de marzo de
+2020. La prueba de Dickey-Fuller aumentada rechaza la raíz unitaria en todos los retornos,
+por lo que las series son estacionarias y aptas para las regresiones que siguen.
+
+\begin{table*}[!t]
+\caption{Estadísticos descriptivos de los retornos logarítmicos diarios}
+\label{tab:descriptivos}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla1}\end{adjustbox}
+\nota{Muestra común de días hábiles de la BVL. D.E. = desviación estándar; JB = estadístico
+de Jarque-Bera; ADF = estadístico de Dickey-Fuller aumentado. *~$p<0.10$, **~$p<0.05$,
+***~$p<0.01$. Elaboración propia.}
+\end{table*}
+
+La Figura~\ref{fig:distribucion} compara el histograma de los retornos de bitcoin, ether y el
+índice con la distribución
+normal de igual media y varianza, y la Figura~\ref{fig:qq} lo hace con gráficos
+cuantil-cuantil: si los retornos fueran normales, los puntos seguirían la línea discontinua.
+El alejamiento de los puntos en los extremos es la expresión gráfica de las colas gruesas:
+las pérdidas y ganancias extremas son más frecuentes de lo que supone la normal.
+
+\begin{figure*}[!t]
+\caption{Distribución de los retornos diarios frente a la distribución normal}
+\label{fig:distribucion}
+\includegraphics[width=\textwidth]{figuras/figura4_distribucion_retornos.pdf}
+\nota{Histogramas de bitcoin, ether y el índice. La curva discontinua es la distribución normal
+con la media y la desviación estándar de cada serie; el eje horizontal muestra el 99.6\,\%
+central de los retornos. Elaboración propia.}
+\end{figure*}
+
+\begin{figure*}[!t]
+\caption{Gráficos cuantil-cuantil de los retornos estandarizados frente a la normal}
+\label{fig:qq}
+\includegraphics[width=\textwidth]{figuras/figura12_qq_normal.pdf}
+\nota{Cada punto compara un cuantil observado con el de la normal estándar; la línea
+discontinua es la referencia de normalidad. En el título de cada panel se indica la curtosis
+en exceso. Elaboración propia.}
+\end{figure*}
+
+\subsection{Perfil riesgo-retorno}
+La Tabla~\ref{tab:riesgo} es el resultado central del estudio. En soles, bitcoin tuvo un
+retorno anual de 19.23\,\%, mayor que el del índice (11.31\,\%), pero con una volatilidad
+de 63.47\,\%, 3.4 veces la del índice (18.71\,\%). Ether tuvo un retorno anual de 10.38\,\%,
+algo menor que el del índice, con una volatilidad de 83.70\,\%, 4.5 veces mayor. Al ajustar
+por riesgo, el orden se invierte: el ratio de Sharpe del índice (0.406) supera al de bitcoin
+(0.244) y al de ether (0.080). El tipo de cambio tuvo un retorno de 0.80\,\% anual y un
+Sharpe negativo ($-0.468$), es decir, mantener dólares rindió menos que la tasa de
+referencia en soles.
+
+\begin{table*}[!t]
+\caption{Retorno y riesgo de los activos en soles}
+\label{tab:riesgo}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla2}\end{adjustbox}
+\nota{Retorno y volatilidad anualizados con 249.93 observaciones por año. El ratio de Sharpe
+usa la tasa de referencia del BCRP; no se calcula para las series en dólares. El VaR y el
+CVaR son históricos y se expresan como pérdida diaria. La máxima caída es la mayor pérdida
+acumulada desde un máximo previo. Elaboración propia.}
+\end{table*}
+
+El riesgo de pérdida muestra la misma jerarquía. En un día malo, definido como el 5\,\% de los
+peores días, bitcoin pierde más de 6.04\,\% y ether más de 7.77\,\%, frente a 1.63\,\% del
+índice. Cuando se cruza ese umbral, la pérdida promedio (CVaR al 95\,\%) es de 9.68\,\% en
+bitcoin, 12.73\,\% en ether y 2.83\,\% en el índice. Al 99\,\%, el CVaR llega a 16.47\,\% en
+bitcoin y 21.24\,\% en ether. El VaR calculado con la normal subestima el riesgo en todos los
+activos: al 99\,\%, da 9.26\,\% para bitcoin frente a 11.80\,\% del VaR histórico, y 2.71\,\%
+para el índice frente a 3.58\,\%. Las máximas caídas resumen la experiencia del inversionista:
+bitcoin llegó a perder 80.58\,\% y ether 93.24\,\% desde sus máximos previos, ambos con el
+punto más bajo el 14 de diciembre de 2018, mientras que la mayor caída del índice fue de
+37.08\,\%, con el punto más bajo el 3 de abril de 2020. Medidos en dólares, los resultados de
+los criptoactivos son muy parecidos, lo que indica que el tipo de cambio modifica poco su
+perfil de riesgo.
+
+La Tabla~\ref{tab:varianzas} confirma que la diferencia de dispersión es estadísticamente
+significativa: la varianza diaria de bitcoin es 11.5 veces la del índice y la de ether, 20.0
+veces, y la prueba de Brown-Forsythe rechaza la igualdad de varianzas con valores $p$
+prácticamente nulos.
+
+\begin{table*}[!t]
+\caption{Igualdad de varianzas frente al índice S\&P/BVL Perú General}
+\label{tab:varianzas}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla9}\end{adjustbox}
+\nota{Prueba de Brown-Forsythe (prueba de Levene centrada en la mediana). La razón de
+varianzas divide la varianza diaria de cada activo entre la del índice. Elaboración propia.}
+\end{table*}
+
+La Figura~\ref{fig:volatilidad} muestra la volatilidad anualizada en ventanas móviles de 63
+días hábiles y la Figura~\ref{fig:caida} la caída desde el máximo previo. Ambas permiten ver
+que el riesgo no es constante: cambia en el tiempo y la distancia entre los criptoactivos y
+el índice se aprecia a lo largo de toda la muestra.
+La volatilidad de ether llegó cerca de 150\,\% en el primer semestre de 2020 y la de bitcoin
+superó el 100\,\% en 2018 y en 2020. Desde 2023 ambas bajaron (la de bitcoin se movió entre
+30\,\% y 60\,\%), pero la línea del índice quedó siempre por debajo, con su máximo cerca de
+40\,\% durante la pandemia. En la caída desde el máximo previo, después del desplome de 2018
+los dos criptoactivos volvieron a perder alrededor de tres cuartos de su valor hacia fines de
+2022, en los meses de la quiebra de FTX. Al cierre de la muestra, bitcoin seguía cerca de
+40\,\% por debajo de su máximo y ether cerca de 60\,\%, mientras que el índice estaba mucho
+más cerca del suyo.
+
+\begin{figure*}[!t]
+\caption{Volatilidad anualizada en ventanas móviles de 63 días hábiles}
+\label{fig:volatilidad}
+\includegraphics[width=\textwidth]{figuras/figura2_volatilidad_movil.pdf}
+\nota{A, B y C indican los eventos de la Figura~\ref{fig:precios}. Elaboración propia con
+datos de \textcite{Yahoo2026} y \textcite{BCRP2026}.}
+\end{figure*}
+
+\begin{figure*}[!t]
+\caption{Caída desde el máximo previo}
+\label{fig:caida}
+\includegraphics[width=\textwidth]{figuras/figura6_drawdown.pdf}
+\nota{Pérdida acumulada de cada activo respecto de su máximo anterior. Elaboración propia.}
+\end{figure*}
+
+\subsection{Correlaciones}
+La Tabla~\ref{tab:correlaciones} y la Figura~\ref{fig:matriz} muestran que bitcoin y ether
+se mueven muy juntos (correlación de Pearson de 0.818), pero que su relación con la bolsa
+peruana es baja: 0.201 para bitcoin y 0.217 para ether, ambas positivas y significativas.
+Con el tipo de cambio, la correlación de los criptoactivos es prácticamente nula y no
+significativa (0.007 y $-0.027$). La relación más fuerte del índice es con el tipo de cambio
+y es negativa ($-0.254$): cuando el dólar sube frente al sol, la bolsa limeña tiende a caer.
+
+\begin{table*}[!t]
+\caption{Correlaciones entre los retornos diarios}
+\label{tab:correlaciones}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla3}\end{adjustbox}
+\nota{Coeficientes de Pearson y de Spearman (este último, por rangos, es menos sensible a los
+valores extremos) con sus valores $p$. Elaboración propia.}
+\end{table*}
+
+\begin{figure*}[!t]
+\caption{Matriz de correlaciones de Pearson entre los retornos diarios en soles}
+\label{fig:matriz}
+\centering
+\includegraphics[width=0.62\textwidth]{figuras/figura11_matriz_correlaciones.pdf}
+\nota{Los tonos naranjas indican correlación positiva y los azules, negativa. Elaboración
+propia.}
+\end{figure*}
+
+La Figura~\ref{fig:correlacion} muestra que la correlación con el índice cambia en el
+tiempo. Alrededor de marzo de 2020 la correlación móvil sube bruscamente, hasta cerca de 0.6,
+y meses después cae de forma igualmente abrupta. Ese escalón es, en buena parte, un efecto de
+la ventana: los días extremos de marzo de 2020 entran en la ventana de 126 días y, al salir,
+dejan de influir en el cálculo. Es un recordatorio de que las medidas móviles deben leerse
+con cuidado alrededor de los días extremos.
+
+\begin{figure*}[!t]
+\caption{Correlación con el índice S\&P/BVL Perú General en ventanas móviles de 126 días hábiles}
+\label{fig:correlacion}
+\includegraphics[width=\textwidth]{figuras/figura3_correlacion_movil.pdf}
+\nota{Las líneas discontinuas indican la correlación de toda la muestra. A, B y C indican los
+eventos de la Figura~\ref{fig:precios}. Elaboración propia.}
+\end{figure*}
+
+\subsection{Riesgo sistemático: CAPM}
+La Tabla~\ref{tab:capm} presenta la estimación de la ecuación~\eqref{eq:capm}. La beta de
+bitcoin frente al índice es 0.682 (error estándar de Newey-West de 0.177) y la de ether,
+0.973 (0.218); ambas son significativamente distintas de cero ($p<0.001$). No se rechaza que
+sean iguales a uno a los niveles habituales ($p=0.071$ para bitcoin y $p=0.90$ para ether),
+de modo que, en promedio, los criptoactivos responden a los movimientos de la bolsa peruana
+con una sensibilidad comparable a la del propio mercado. Ninguna de las dos alfas es
+significativa (10.33\,\% anual para bitcoin con $p=0.63$ y $-0.73$\,\% para ether con
+$p=0.98$): una vez considerado su riesgo sistemático, los criptoactivos no muestran un
+retorno extraordinario estadísticamente distinguible de cero.
+
+\begin{table*}[!t]
+\caption{Estimación del CAPM frente al índice S\&P/BVL Perú General}
+\label{tab:capm}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla4}\end{adjustbox}
+\nota{Regresión de los excesos de retorno diarios de cada criptoactivo sobre el exceso de
+retorno del índice (ecuación~\ref{eq:capm}). E.E. = error estándar de Newey-West con cinco
+rezagos. La alfa se anualiza con 249.93 observaciones por año. Elaboración propia.}
+\end{table*}
+
+El dato decisivo es el $R^2$: 0.040 para bitcoin y 0.047 para ether. La bolsa peruana
+explica apenas entre el 4\,\% y el 5\,\% de la variabilidad diaria de los criptoactivos; el
+95\,\% restante es riesgo propio, no compartido con el mercado local. La
+Figura~\ref{fig:recta} lo muestra: la nube de puntos es muy ancha alrededor de la recta
+estimada, y la pendiente, aunque positiva, explica poco de la dispersión.
+
+\begin{figure*}[!t]
+\caption{Recta característica del CAPM: excesos de retorno diarios frente al índice}
+\label{fig:recta}
+\includegraphics[width=\textwidth]{figuras/figura9_recta_capm.pdf}
+\nota{Cada punto es un día de la muestra común. La línea continua es la recta estimada y la
+discontinua corresponde a $\beta=1$. Elaboración propia.}
+\end{figure*}
+
+La beta no es estable. En la Tabla~\ref{tab:subperiodos}, la beta de bitcoin fue de 0.49 y no
+significativa en 2018-2019, subió a 0.80 en 2020-2021 y a 0.81 en 2022-2023, y volvió a 0.49
+en 2024-2026; la de ether se mantuvo alrededor de 1 hasta 2023 (1.04, 1.06 y 1.07) y bajó a
+0.79 en el último subperiodo. La correlación de bitcoin con el índice siguió el mismo patrón:
+0.07, 0.26, 0.26 y 0.20. La Figura~\ref{fig:beta} muestra la beta en ventanas móviles de un
+año; el salto de marzo de 2020, cuando la beta de ether llega a cerca de 2.5, responde al
+mismo efecto de ventana descrito para la correlación.
+
+\begin{table*}[!t]
+\caption{Beta frente al índice S\&P/BVL Perú General por subperiodos}
+\label{tab:subperiodos}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla5}\end{adjustbox}
+\nota{Errores estándar de Newey-West con cinco rezagos. La volatilidad corresponde al retorno
+del criptoactivo en cada subperiodo. Elaboración propia.}
+\end{table*}
+
+\begin{figure*}[!t]
+\caption{Beta frente al índice S\&P/BVL Perú General en ventanas móviles de 252 días hábiles}
+\label{fig:beta}
+\includegraphics[width=\textwidth]{figuras/figura5_beta_movil.pdf}
+\nota{La línea de referencia indica $\beta=1$. A, B y C indican los eventos de la
+Figura~\ref{fig:precios}. Elaboración propia.}
+\end{figure*}
+
+\subsection{Diversificación}
+La Tabla~\ref{tab:diversificacion} muestra qué ocurre con un portafolio invertido en el
+índice al añadirle una fracción de criptoactivo. Con 2\,\% de bitcoin, la volatilidad baja de
+18.71\,\% a 18.62\,\% y el ratio de Sharpe sube de 0.406 a 0.437; con 5\,\%, la volatilidad se
+mantiene en 18.65\,\% y el Sharpe llega a 0.478. A partir de allí la volatilidad empieza a
+crecer (19.11\,\% con 10\,\% y 21.39\,\% con 20\,\%), aunque el Sharpe sigue subiendo (0.530 y
+0.574), porque en esta muestra el mayor retorno de bitcoin compensa el riesgo adicional. Con
+ether el beneficio es menor: el Sharpe llega a 0.517 con 10\,\% y no mejora con 20\,\% (0.516),
+mientras que la volatilidad sube a 24.65\,\% y la máxima caída del portafolio llega a
+$-46.0$\,\%. La Figura~\ref{fig:diversificacion} muestra estas trayectorias en el plano
+riesgo-retorno.
+
+\begin{table*}[!t]
+\caption{Riesgo y retorno del portafolio bursátil al añadir criptoactivos}
+\label{tab:diversificacion}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla6}\end{adjustbox}
+\nota{Portafolio formado por el índice S\&P/BVL Perú General y el porcentaje indicado del
+criptoactivo, con rebalanceo diario y sin costos de transacción. Elaboración propia.}
+\end{table*}
+
+\begin{figure*}[!t]
+\caption{Riesgo y retorno del portafolio bursátil al añadir criptoactivos}
+\label{fig:diversificacion}
+\includegraphics[width=\textwidth]{figuras/figura8_diversificacion.pdf}
+\nota{Los rótulos indican el peso del criptoactivo. Elaboración propia con base en la
+Tabla~\ref{tab:diversificacion}.}
+\end{figure*}
+
+Cuando se permite combinar libremente los tres activos (Tabla~\ref{tab:frontera} y
+Figura~\ref{fig:frontera}), el portafolio de mínima varianza asigna 97\,\% al índice y 3\,\%
+a bitcoin, con una volatilidad de 18.61\,\%, ligeramente menor que la del índice solo, y un
+Sharpe de 0.451. El portafolio de máximo Sharpe asigna 78\,\% al índice, 21\,\% a bitcoin y
+1\,\% a ether, con un retorno anual de 16.43\,\%, una volatilidad de 22.10\,\% y un Sharpe de
+0.575; su máxima caída ($-35.30$\,\%) es incluso algo menor que la del índice solo
+($-37.08$\,\%). Ether casi no entra en la frontera eficiente: su alta correlación con bitcoin
+y su menor retorno hacen que bitcoin cumpla mejor el papel de diversificador.
+
+\begin{table*}[!t]
+\caption{Portafolios de la frontera eficiente con el índice, bitcoin y ether}
+\label{tab:frontera}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla12}\end{adjustbox}
+\nota{Se evaluaron las 5\,151 combinaciones de pesos no negativos que suman 100\,\%, en pasos de
+1\,\%, con rebalanceo diario y sin costos de transacción. Resultados dentro de la muestra.
+Elaboración propia.}
+\end{table*}
+
+\begin{figure*}[!t]
+\caption{Frontera eficiente con el índice S\&P/BVL Perú General, bitcoin y ether}
+\label{fig:frontera}
+\includegraphics[width=\textwidth]{figuras/figura10_frontera_eficiente.pdf}
+\nota{Los puntos grises son todas las combinaciones evaluadas; la línea negra es la frontera
+eficiente. Elaboración propia.}
+\end{figure*}
+
+\subsection{Validación de los datos y liquidez}
+Los precios de Yahoo Finance coinciden con los de CoinGecko en la ventana común de 2026
+(Tabla~\ref{tab:validacion} y Figura~\ref{fig:validacion}): en 304 días, la diferencia
+absoluta media fue de 0.062\,\% para bitcoin y 0.075\,\% para ether, con medianas de 0.024\,\%
+y 0.028\,\%, y la correlación de los retornos fue de 0.990 y 0.992. La mayor diferencia
+($-3.647$\,\% en bitcoin) corresponde al 22 de febrero de 2026; como CoinGecko registra sus
+datos a las 00:00 en tiempo universal, ese valor es compatible con un registro tomado horas
+después de la medianoche, en un día en que bitcoin cayó, aunque no se pudo verificar. Se
+trata de un solo día de 304 y no afecta el análisis, que usa la serie de Yahoo Finance. En la
+misma ventana, la capitalización de bitcoin pasó de 1\,748.9 a 1\,553.7 miles de millones de
+dólares ($-11.2$\,\%) y la de ether de 360.4 a 274.0 ($-24.0$\,\%).
+
+\begin{table*}[!t]
+\caption{Validación de los precios de Yahoo Finance con CoinGecko (2026)}
+\label{tab:validacion}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla7}\end{adjustbox}
+\nota{Diferencias calculadas como precio de CoinGecko entre precio de Yahoo Finance menos uno.
+Capitalización en miles de millones de dólares (mm US\$). Elaboración propia con datos de
+\textcite{Yahoo2026} y \textcite{CoinGecko2026}.}
+\end{table*}
+
+\begin{figure*}[!t]
+\caption{Diferencia de precios entre CoinGecko y Yahoo Finance (2026)}
+\label{fig:validacion}
+\includegraphics[width=\textwidth]{figuras/figura7_validacion_coingecko.pdf}
+\nota{Elaboración propia con datos de \textcite{Yahoo2026} y \textcite{CoinGecko2026}.}
+\end{figure*}
+
+El tipo de cambio obtenido por las dos vías también coincide (Tabla~\ref{tab:tc}). En los
+2\,200 días con dato propio en ambas, el 100\,\% de las diferencias está dentro del redondeo a
+tres decimales con que la página web publica la serie; la diferencia absoluta media es de
+0.000246 soles y la máxima, de 0.0005. La API entrega además doce fechas sin dato («n.d.»),
+correspondientes a feriados de inicio y fin de año, que la página web simplemente no muestra.
+
+\begin{table*}[!t]
+\caption{Tipo de cambio interbancario de venta obtenido por API y por \textit{web scraping}}
+\label{tab:tc}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla10}\end{adjustbox}
+\nota{Días con dato propio en ambas vías (sin días rellenados). La página web publica el tipo de
+cambio con tres decimales; la API, con más. Elaboración propia con datos de
+\textcite{BCRP2026}.}
+\end{table*}
+
+Por último, la Tabla~\ref{tab:liquidez} dimensiona la diferencia de escala entre los mercados.
+El volumen promedio diario de bitcoin en el mundo, convertido a soles, fue entre 446 veces
+(2018) y 4\,493 veces (2025) el monto promedio diario negociado en acciones de la BVL.
+
+\begin{table*}[!t]
+\caption{Monto negociado en la BVL y volumen de bitcoin y ether}
+\label{tab:liquidez}
+\centering
+\begin{adjustbox}{max width=\textwidth}\input{tablas/tabla8}\end{adjustbox}
+\nota{Promedios diarios en millones de soles. El volumen de los criptoactivos es el volumen
+global reportado por Yahoo Finance, convertido con el tipo de cambio del día. Elaboración
+propia con datos de \textcite{BCRP2026} y \textcite{Yahoo2026}.}
+\end{table*}

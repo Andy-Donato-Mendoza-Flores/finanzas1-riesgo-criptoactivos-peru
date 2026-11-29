@@ -1,0 +1,229 @@
+% ---------- 6) Antecedentes ----------
+\section{Antecedentes}
+\label{sec:antecedentes}
+
+\subsection{Marco teórico}
+Los términos financieros y técnicos que se usan en el artículo se definen en el glosario
+del Anexo~\ref{anexo:glosario}.
+
+\paragraph{Los activos comparados}
+Un criptoactivo es un activo digital cuyo registro de propiedad se lleva en una cadena de
+bloques (\textit{blockchain}), un libro contable distribuido entre muchos participantes que
+no depende de un emisor central. Bitcoin fue propuesto como un sistema de efectivo
+electrónico para pagos directos entre personas, sin intermediarios financieros ni respaldo
+de un gobierno \parencite{Kang2025}. Ether es el activo propio de la red Ethereum, que
+además de transferir valor permite ejecutar programas sobre la cadena de bloques. Ninguno
+de los dos paga flujos de caja, como dividendos o cupones, de modo que su precio depende de
+la demanda que los inversionistas tienen por ellos; de allí que la literatura discuta el
+peso de los componentes especulativos en su valoración \parencite{Kukacka2023}. A
+diferencia de las monedas estables (\textit{stablecoins}), cuyo precio está atado al dólar
+\parencite{Bossman2024}, bitcoin y ether fluctúan libremente y se negocian en plataformas de
+todo el mundo durante las 24 horas, los siete días de la semana.
+
+El mercado bursátil peruano se representa en este estudio con el índice S\&P/BVL Perú
+General, que resume la evolución de las acciones negociadas en la Bolsa de Valores de Lima.
+Para un inversionista local, ese índice es la referencia natural de la renta variable
+peruana y, en el marco del CAPM, hace las veces de cartera de mercado. Completan el análisis
+dos variables publicadas por el Banco Central de Reserva del Perú: el tipo de cambio
+interbancario, que traduce a soles los precios en dólares, y la tasa de referencia de la
+política monetaria, que se emplea como aproximación a la tasa libre de riesgo en soles. El
+uso de la tasa de referencia tiene una justificación práctica: es la tasa que guía el costo
+del dinero de muy corto plazo en la economía y se publica a diario, de modo que permite
+calcular excesos de retorno con la misma frecuencia que los precios.
+
+\paragraph{Retorno, riesgo y diversificación}
+La teoría moderna de portafolios parte de una idea sencilla: el inversionista no debe
+evaluar cada activo por separado, sino por lo que aporta al conjunto. \textcite{Markowitz1952}
+mostró que el riesgo de un portafolio, medido por la varianza de su retorno, depende no
+solo de la volatilidad de cada activo sino también de las covarianzas entre ellos. Si dos
+activos no se mueven juntos, combinarlos reduce el riesgo total sin sacrificar
+necesariamente el retorno esperado. El conjunto de portafolios que ofrecen el mayor retorno
+para cada nivel de riesgo forma la \textit{frontera eficiente}. Por eso, para un
+inversionista peruano, la pregunta relevante no es solo si bitcoin es más volátil que la
+bolsa, sino cuánto se correlaciona con ella.
+
+\paragraph{Ratio de Sharpe}
+\textcite{Sharpe1966} propuso medir el desempeño de un portafolio por el exceso de retorno
+sobre la tasa libre de riesgo dividido entre su desviación estándar. Este cociente, conocido
+como ratio de Sharpe, indica cuánto retorno adicional se obtiene por cada unidad de riesgo
+total asumido y permite comparar activos con volatilidades muy distintas, como los
+criptoactivos y un índice bursátil.
+
+\paragraph{Modelo de valoración de activos de capital (CAPM)}
+\textcite{Sharpe1964} y \textcite{Lintner1965} derivaron, a partir del análisis de
+Markowitz, una relación de equilibrio entre el retorno esperado de un activo y su riesgo
+sistemático, medido por la beta ($\beta$): la sensibilidad del retorno del activo a los
+movimientos de la cartera de mercado. El modelo distingue dos componentes del riesgo
+total. El riesgo sistemático, que no se puede eliminar diversificando, se mide con la beta;
+el riesgo propio o idiosincrático, que sí se diluye en un portafolio bien diversificado, es
+la parte de la variabilidad que el mercado no explica. En la regresión del CAPM, el
+coeficiente de determinación $R^2$ indica qué proporción de la varianza del activo se debe
+al mercado, y $1-R^2$ la proporción propia. Una beta menor que uno señala un activo menos
+sensible que el mercado a sus movimientos; una beta cercana a cero, un activo cuyo
+comportamiento casi no depende del mercado de referencia.
+
+\paragraph{Medidas de riesgo de pérdida}
+La volatilidad trata por igual las subidas y las bajadas. Para medir el riesgo de pérdida
+se usa el valor en riesgo (VaR), que es la pérdida que no se supera con un nivel de
+confianza dado en un horizonte determinado. El VaR, sin embargo, no informa cuánto se pierde
+cuando se supera ese umbral y no siempre cumple la propiedad de subaditividad que exige una
+medida de riesgo coherente \parencite{Artzner1999}. El VaR condicional (CVaR) o pérdida
+esperada en la cola corrige esa limitación: es el promedio de las pérdidas que superan el
+VaR, y además tiene propiedades convenientes para optimizar portafolios
+\parencite{Rockafellar2000}. A estas medidas se suma la máxima caída
+(\textit{maximum drawdown}), que registra la mayor pérdida acumulada desde un máximo previo
+y refleja la experiencia de un inversionista que compró en el peor momento.
+
+\paragraph{Supuestos estadísticos}
+Muchas medidas de riesgo suponen que los retornos siguen una distribución normal. La prueba
+de \textcite{JarqueBera1987} contrasta ese supuesto a partir de la asimetría y la curtosis:
+si los retornos tienen colas gruesas, los eventos extremos son más frecuentes de lo que
+predice la campana de Gauss y el VaR calculado con la normal subestima el riesgo. La prueba
+de \textcite{DickeyFuller1979}, en su versión aumentada, verifica que las series de retornos
+sean estacionarias, condición necesaria para que las regresiones no sean espurias. Como los
+retornos financieros suelen mostrar autocorrelación y varianza cambiante en el tiempo, los
+errores estándar de la regresión del CAPM se calculan con el estimador robusto de
+\textcite{NeweyWest1987}. Para comparar la dispersión de dos activos sin suponer normalidad
+se emplea la prueba de igualdad de varianzas de \textcite{BrownForsythe1974}, que usa la
+mediana en lugar de la media. Finalmente, buena parte de la literatura reciente modela
+correlaciones que cambian en el tiempo con el modelo de correlación condicional dinámica
+(DCC) de \textcite{Engle2002}; en este trabajo, esa variación temporal se aproxima con
+ventanas móviles.
+
+\subsection{Estado del arte}
+
+La revisión abarca cuarenta artículos publicados entre 2023 y 2026 en revistas de los
+cuartiles Q1 y Q2, todos de acceso abierto. Se organizan en cuatro líneas: la naturaleza y
+la medición del riesgo de los criptoactivos; su conexión con los mercados tradicionales; su
+papel como cobertura, refugio o fuente de diversificación; y el efecto de eventos y de las
+condiciones de los mercados emergentes. Las Tablas~\ref{tab:matriz1} y~\ref{tab:matriz2} resumen, en una matriz, los datos, el
+método y el hallazgo principal de cada artículo.
+
+\paragraph{Naturaleza del activo y medición de su riesgo}
+La revisión bibliométrica de \textcite{Kang2025} identifica dos visiones dominantes sobre
+bitcoin: un activo especulativo, de alta volatilidad y saltos de precio frecuentes, y un
+activo con rasgos de refugio por su dependencia asimétrica en las colas y su correlación
+negativa con algunas clases de activos. \textcite{Kukacka2023} muestran, con un modelo de
+catástrofe en cúspide aplicado a cinco criptoactivos entre 2016 y 2022, que los precios
+surgen de la interacción entre componentes fundamentales y especulativos, con episodios de
+bifurcación, en todos los activos estudiados salvo dogecoin; bitcoin es el que presenta los fundamentos más sólidos, y la atención de los
+inversionistas impulsa el componente especulativo en todos los casos. \textcite{NanezAlonso2024}
+encuentran similitudes entre las burbujas de bitcoin de 2011, 2013, 2017 y 2021 y burbujas
+históricas como la de los tulipanes y la de Misisipi. En sentido opuesto, \textcite{AlMansouri2025},
+con técnicas de ondículas entre 2015 y 2024, concluyen que el perfil de riesgo de bitcoin
+se alinea cada vez más con el de los activos financieros tradicionales y que una parte
+importante de su volatilidad responde a factores sistemáticos, lo que la haría más
+diversificable de lo que se pensaba.
+
+Un segundo grupo de trabajos se concentra en medir el riesgo de pérdida. \textcite{Iqbal2023}
+comparan pronósticos del VaR para cinco criptoactivos con modelos de tipo GARCH, CAViaR y
+de puntuación generalizada, y encuentran que los modelos basados en cuantiles, combinados
+mediante promedios ponderados, anticipan mejor las pérdidas. \textcite{Mappadang2024} muestran
+que, en criptoactivos recientes con historia corta, modelos sencillos de promedio móvil
+exponencial rinden tan bien como los complejos para estimar el VaR y la pérdida esperada,
+siempre que capturen las colas gruesas. \textcite{Barkai2024} proponen una medida de riesgo
+que incorpora el movimiento conjunto de los criptoactivos y que pronostica las pérdidas con
+menor error que el VaR y la pérdida esperada tradicionales. \textcite{ChristodoulouVolos2025}
+advierten que los residuos estandarizados de los modelos GARCH no son independientes en
+estos mercados y que el remuestreo por bloques produce intervalos más amplios y
+conservadores en las colas. \textcite{Rubio2026}, por su parte, mejoran el pronóstico de la
+varianza condicional de bitcoin y la precisión del VaR combinando modelos econométricos y
+de aprendizaje automático, incluso durante el episodio de la COVID-19. En conjunto, esta
+línea coincide en que las colas gruesas son un rasgo central de los criptoactivos y en que
+suponer normalidad subestima el riesgo.
+
+\paragraph{Conexión con los mercados tradicionales}
+Los estudios de contagio y de transmisión de volatilidad muestran que la relación entre
+criptoactivos y bolsas no es constante. \textcite{Ibrahim2024}, con datos de 2011 a 2022 y
+modelos DCC-GARCH, coherencia de ondículas y redes neuronales, hallan contagio de largo plazo
+entre bitcoin y seis grandes bolsas, y contagio de corto plazo en China y Japón durante la
+pandemia. \textcite{Terraza2024} encuentran una correlación condicional dinámica sustancial
+entre bitcoin, el oro y los índices estadounidenses, aunque bitcoin ofreció mejores
+oportunidades de diversificación durante la COVID-19. \textcite{Ahmed2023} documentan
+causalidad bidireccional entre el S\&P 500 y cinco criptoactivos entre 2018 y 2021, con
+derrames más intensos desde la bolsa hacia los criptoactivos que en sentido contrario.
+\textcite{Alamaren2024} muestran que la pandemia amplificó los derrames de volatilidad entre
+criptoactivos y empresas estadounidenses de energía y tecnología, y \textcite{Lamine2024}
+encuentran derrames significativos entre las bolsas de Estados Unidos y China, los
+criptoactivos y el oro, más intensos durante la pandemia.
+
+La intensidad de la conexión depende de las condiciones del mercado. \textcite{Mensi2023}
+muestran que los derrames entre cinco criptoactivos y los índices de volatilidad del oro,
+el petróleo y las acciones varían mucho entre cuantiles, por lo que los beneficios de
+diversificar pueden diferir entre condiciones normales y extremas. \textcite{Maghyereh2024}
+documentan que la transmisión del riesgo de cola entre criptoactivos cambia en el tiempo y
+se dispara en crisis, y que el sentimiento de los inversionistas y la incertidumbre
+económica ayudan a predecirla. \textcite{Naifar2025} encuentran que el riesgo sistémico de
+cola se intensifica en episodios adversos y que ether está entre los activos que más
+propagan las pérdidas. \textcite{Colombage2025} muestran que los índices de estrés y de
+volatilidad financiera transmiten choques en una sola dirección hacia los criptoactivos, y
+concluyen que estos están integrados en el sistema financiero más amplio.
+
+Varios trabajos comparan mercados desarrollados y emergentes. \textcite{BongaBonga2025}
+encuentran que, en el corto plazo, bitcoin y ether actúan principalmente como transmisores
+netos de choques, mientras que en el largo plazo las acciones y las monedas también se
+convierten en conductores importantes. \textcite{BongaBonga2026} concluyen, con ondículas
+entre 2018 y 2024, que los movimientos conjuntos entre criptoactivos y bolsas se explican
+sobre todo por interdependencia y no por contagio. \textcite{Aslam2025} identifican a
+bitcoin y ether como transmisores netos de choques hacia índices sectoriales de mercados
+emergentes, y \textcite{Adelopo2025} muestran que la conexión entre criptoactivos
+sectoriales y las acciones de su mismo sector depende del sector y del horizonte de
+inversión.
+
+\paragraph{Cobertura, refugio y diversificación}
+Un tema recurrente es si los criptoactivos protegen al inversionista cuando los mercados
+caen. \textcite{Bossman2024}, con datos de 2018 a 2022, concluyen que en periodos de
+turbulencia los criptoactivos amplifican los riesgos a la baja en lugar de diversificar, de
+modo que su capacidad de cobertura desaparece justo cuando se necesita. \textcite{Dammak2024}
+encuentran que el papel de bitcoin como refugio fue limitado durante la crisis geopolítica
+de 2022, y \textcite{BenAmeur2024} que bitcoin y ether solo ofrecen un refugio débil frente
+al riesgo geopolítico, mientras que el oro muestra propiedades más sólidas. En contraste,
+\textcite{Ullah2024}, que estiman también el VaR y el CVaR, encuentran que bitcoin mostró
+capacidad de cobertura frente a otros activos financieros durante el conflicto entre Rusia
+y Ucrania, aunque con mayor volatilidad. \textcite{AdomDankwa2025} reportan una correlación
+negativa entre los rendimientos de bonos soberanos de África Occidental y los retornos de
+los criptoactivos, y \textcite{He2024} encuentran que la incertidumbre de política económica
+tuvo poco efecto de corto plazo sobre el mercado de criptoactivos.
+
+Sobre la diversificación, la evidencia es favorable pero condicionada. \textcite{Han2024}
+muestran que un portafolio de acciones y bonos que incorpora factores de criptoactivos
+logra beneficios de diversificación fuera de muestra estadísticamente significativos, que
+resisten la inclusión de costos de transacción. \textcite{Kumar2025}, en el pequeño mercado
+bursátil de Fiyi, encuentran que los portafolios que combinan acciones y criptoactivos
+ofrecen una mejor relación retorno-riesgo que los portafolios solo de acciones, y que la
+exposición a criptoactivos que aparece de forma consistente es pequeña. \textcite{Kuang2025}
+muestra que los criptoactivos de bajo consumo energético reducen el riesgo de cola de un
+portafolio de criptoactivos, aunque esa reducción no siempre mejora el retorno ajustado por
+riesgo. \textcite{Ali2025}, con datos intradiarios de 2018 a 2023, encuentran que las grandes
+tecnológicas estadounidenses funcionan como refugio, al menos débil, para quienes invierten
+en bitcoin y ether, y \textcite{Ballis2025} observan que el volumen negociado de bitcoin
+aumentó tras la COVID-19 y durante crisis posteriores, lo que sugiere un mayor uso como
+herramienta de diversificación.
+
+\paragraph{Eventos y mercados emergentes}
+Los eventos marcados en este estudio también han sido analizados. \textcite{Dardouri2023}
+muestran, con un modelo ARDL entre 2020 y 2021, que la transmisión de la COVID-19 afectó los
+precios de bitcoin, ether y dogecoin. \textcite{Alsulami2025} estudian cómo las bolsas y los
+tipos de cambio de Estados Unidos y Japón influyeron en la volatilidad de bitcoin y ether
+antes y después del colapso de FTX, y \textcite{Saleem2024} examinan ese colapso como caso
+de estudio dentro de un análisis de la relación entre los criptoactivos y la estabilidad
+financiera. \textcite{Babalos2025} encuentran que la introducción de los fondos cotizados
+(ETF) de bitcoin al contado en Estados Unidos tuvo un efecto significativo sobre los
+retornos y la volatilidad de los principales criptoactivos, y que la volatilidad de bitcoin
+disminuyó tras el evento. En cuanto a las monedas, \textcite{BenSaida2023} encuentra que la
+conexión entre bitcoin y las monedas del G7 y de los BRICS aumenta durante las caídas de
+bitcoin y alcanza niveles significativos en las crisis de 2021 y 2022, lo que podría indicar
+el fin del aislamiento de este mercado.
+
+\paragraph{Síntesis y brecha}
+La literatura coincide en tres puntos: los criptoactivos tienen colas gruesas y un riesgo de
+pérdida que la normal subestima; su conexión con los mercados tradicionales cambia en el
+tiempo y se intensifica en las crisis; y su aporte a la diversificación existe, pero depende
+del periodo, del horizonte y de la proporción invertida. Las conclusiones sobre su papel de
+refugio son mixtas. La evidencia se concentra en mercados desarrollados y en algunos
+emergentes de Asia y África; para América Latina predominan los estudios institucionales
+\parencite{Bespalova2025}. Este artículo aporta evidencia para el mercado peruano, en soles,
+con el CAPM como marco para separar el riesgo que los criptoactivos comparten con la bolsa
+limeña del que les es propio.
+
+\input{secciones/02b_matriz}

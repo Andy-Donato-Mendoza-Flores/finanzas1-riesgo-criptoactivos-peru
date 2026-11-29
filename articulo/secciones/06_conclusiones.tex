@@ -1,0 +1,41 @@
+% ---------- 10) Conclusiones ----------
+\section{Conclusiones}
+\label{sec:conclusiones}
+
+Este artículo comparó el perfil riesgo-retorno de bitcoin y ether con el del mercado bursátil
+peruano entre enero de 2018 y octubre de 2026, desde la perspectiva de un inversionista que
+mide sus resultados en soles. Las conclusiones responden a los objetivos planteados.
+
+Primero, los criptoactivos tienen un riesgo total mucho mayor que la bolsa peruana. Su
+volatilidad anual (63.47\,\% en bitcoin y 83.70\,\% en ether) es entre tres y cuatro veces la
+del índice S\&P/BVL Perú General (18.71\,\%), su riesgo de pérdida diaria es varias veces
+mayor y sus máximas caídas superaron el 80\,\%. Aunque bitcoin tuvo un retorno anual mayor que
+el índice, el ratio de Sharpe del índice (0.406) fue superior al de bitcoin (0.244) y al de
+ether (0.080).
+
+Segundo, ningún activo sigue una distribución normal: todos tienen colas gruesas y asimetría
+negativa, y el VaR calculado con la normal subestima las pérdidas extremas. Por eso, el riesgo
+de estos activos debe medirse con métodos que no supongan normalidad.
+
+Tercero, el riesgo de los criptoactivos es, en su mayor parte, propio y no compartido con la
+bolsa peruana. Sus betas frente al índice (0.682 y 0.973) son significativas, pero el mercado
+local explica menos del 5\,\% de su variabilidad, y su correlación con él es baja (0.20 y
+0.22). La relación cambia en el tiempo y fue más fuerte en los periodos de crisis.
+
+Cuarto, en proporciones pequeñas, bitcoin mejoró la relación riesgo-retorno de un portafolio
+bursátil peruano: con 5\,\% el ratio de Sharpe subió de 0.406 a 0.478 sin aumentar la
+volatilidad, y el portafolio de mínima varianza incluyó 3\,\% de bitcoin. Ether no añadió
+diversificación adicional por su alta correlación con bitcoin. Con pesos mayores, el riesgo
+del portafolio crece con rapidez.
+
+Quinto, los datos son confiables: los precios de Yahoo Finance coinciden con los de CoinGecko
+(diferencia media menor que 0.1\,\%) y el tipo de cambio obtenido por la API coincide con el
+obtenido por \textit{web scraping} en el 100\,\% de los días, salvo el redondeo de la página
+web.
+
+En síntesis, para un inversionista peruano los criptoactivos son mucho más riesgosos que la
+bolsa local cuando se miran solos, pero su riesgo se comparte poco con ella. Esto los
+convierte en una fuente potencial de diversificación en dosis pequeñas, siempre que se acepte
+la posibilidad de pérdidas extremas y se tenga en cuenta que el resultado es histórico. El
+trabajo muestra además que es posible construir una base de datos financieros verificable,
+sin descargas manuales, combinando API y \textit{web scraping}.
